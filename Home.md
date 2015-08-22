@@ -1,5 +1,4 @@
-# Documentation
-## Architecture
+### Architecture
 * [[Layered Architecture|layered-architecture]]
 * [[Modular Architecture|modular-architecture]]
 * [[Model-View-ViewModel Pattern|mvvm-pattern]]
