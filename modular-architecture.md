@@ -1,5 +1,3 @@
-# Modular Architecture
-
 ### 1. Introduction
 Applying only the [[Layered Architecture|layered-architecture]] for structuring a large software system into maintainable parts might not be sufficient. The Modular Architecture can solve this issue. It extends the layering by introducing another dimension to separate the software system.
 
@@ -8,6 +6,7 @@ Applying only the [[Layered Architecture|layered-architecture]] for structuring 
 1. Layers separate the software artifacts into technical groups (e.g. Presentation layer contains UI related code). 
 2. Modules separate the software artifacts into distinct parts which are often specific domain aspects (e.g. an email client might separate the email management implementation and the address book implementation into separate modules).
 
+![Figure 1: Shows the two separation dimensions of layers and modules.](https://github.com/jbe2277/waf/blob/wiki/images/layers-and-modules.png)  
 _Figure 1: Shows the two separation dimensions of layers and modules._
 
 
@@ -28,6 +27,7 @@ Applying the Modular Architecture gives us the following advantages:
 ### 3. Participants
 The three types participating in a Modular Architecture are: Module; Interface; Application Framework.
 
+![Figure 2: Shows the participants of a Modular Architecture.](https://github.com/jbe2277/waf/blob/wiki/images/modular-arch-participants.png)  
 _Figure 2: Shows the participants of a Modular Architecture._
 
 #### 3.1. Module
@@ -108,6 +108,7 @@ Sometimes it is not appropriate to separate a part of the system into two module
 
 In that case the usage of an extension might be the better choice. An extension is part of the module and thus, it is able to access the internal implementation.
 
+![Figure 3: Shows the dependency between the core implementation and the extension.](https://github.com/jbe2277/waf/blob/wiki/images/extensions.png)  
 _Figure 3: Shows the dependency between the core implementation and the extension._
 
 **Example**
