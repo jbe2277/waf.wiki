@@ -1,6 +1,6 @@
 # Architecture
 ### 1. Introduction
-This document describes a concrete example architecture for .NET/WPF Rich Client Applications. This architecture doesn’t claim to be the preferable solution in every scenario but you might find the one or other part described here useful for your own software systems.
+This document describes a concrete example architecture for .NET / WPF Rich Client Applications. This architecture doesn’t claim to be the preferable solution in every scenario but you might find the one or other part described here useful for your own software systems.
 
 
 ### 2. Layered Architecture
@@ -8,8 +8,8 @@ Layering is a very useful tool in structuring object-oriented software systems. 
 
 When a team agrees to use a layered architecture then it has to choose one of the hundreds hardly distinguishable layering schemes found in books about software design and architecture. When you are interested to dig deeper into the different layering schemes then you might start with the book Patterns of Enterprise Application Architectures [Fowler03]. I personally prefer the layering scheme shown in Larman’s book Applying UML and Patterns [Larman04]. Figure 1 shows this layering scheme which I have adapted to reflect the .NET/WPF platform.
 
-![Figure 1: Layers in a .NET/WPF based software system.](https://github.com/jbe2277/waf/blob/wiki/images/layered-architecture.png)  
-_Figure 1: Layers in a .NET/WPF based software system._
+![Figure 1: Layers in a .NET / WPF based software system.](https://github.com/jbe2277/waf/blob/wiki/images/layered-architecture.png)  
+_Figure 1: Layers in a .NET / WPF based software system._
 
 
 ### 3. Guidelines for a Layered Architecture
@@ -29,25 +29,25 @@ This is also known as layer skipping. Relaxed Layering means that layers are all
 A class is allowed to inherit from a class defined in a lower layer. The same is true for implementing interfaces. However, white-box reuse tightens the coupling between the layers and should be avoided whenever possible. One of the object-oriented design principles in the book Design Pattern [GHJV95] is “Favor object composition over class inheritance”.
 
 **6. Namespaces**  
-The layer name might be a part of the namespace. A common naming scheme for namespaces is: 
+The layer name might be a part of the namespace. A common naming scheme for namespaces is:  
 > Schema: [Company].[Product].[Layer].[SubSystem]  
 > Example: Microsoft.Word.Presentation.Ribbon, Microsoft.Outlook.Domain.AddressBook
 
 **Tip 1:**  
-Avoid the name “Application” inside the namespace because the base class of App.xaml is also named “Application”. Therefore, I use the name “Applications” inside my namespaces to refer to the Application layer.
+Avoid the name `Application` inside a namespace because the base class of `App.xaml` is also named `Application`. Therefore, I use the plural name `Applications` inside my namespaces to refer to the Application layer.
 
 **Tip 2:**  
-Avoid assemblies that contain types from different layers. When every assembly is associated with just one layer then you gain the advantage that assembly references don’t allow cyclic dependencies. This way the compiler helps you to ensure that the dependencies are from “higher” to “lower” layers. Furthermore, the “internal” access modifier restricts the access to the types inside the same layer. I believe that you should avoid accessing “internal” types or members over layer boundaries.
+Avoid assemblies that contain types from different layers. When every assembly is associated with just one layer then you gain the advantage that assembly references don’t allow cyclic dependencies. This way the compiler helps you to ensure that all the dependencies are from “higher” to “lower” layers. Furthermore, the `internal` access modifier restricts the access to the types inside the same layer. I believe that you should avoid accessing `internal` types or members over layer boundaries.
 
 
 ### 4. Presentation Layer
-This layer is responsible for the look and feel of the application. It contains the WPF views, user controls, custom controls, resources, styles, templates, etc. ValueConverters are also common in this layer especially when they convert data from lower layers into WPF objects (e.g. Convert an enum value into an ImageSource). Besides the WPF Framework you might use further technologies for reporting, audio output, speech interface, etc. The code which interacts with these technologies might also be a good candidate for the Presentation layer.
+This layer is responsible for the look and feel of the application. It contains the WPF views, user controls, custom controls, resources, styles, templates, etc. Also ValueConverters are common in this layer especially when they convert data from lower layers into WPF objects (e.g. Convert an enum value into an `ImageSource`). Besides the WPF Framework you might use further technologies for reporting, audio output, speech interface, etc. The code which interacts with these technologies might also be a good candidate for the Presentation layer.
 
 **Common Issues**  
 
 1. Implementing business logic in the Presentation layer instead of the Domain layer.
 2. Implementing the UI workflow in in the Presentation layer instead of the Application layer.  
-    Example: The click event handler of the Options button creates and shows the Options window.
+    _Example:_ The click event handler of the Options button creates and shows the Options window.
 3. Implement validation logic in the Presentation layer instead of the Domain layer. The Presentation layer is only responsible to trigger the validation but it is not the place for the validation logic itself. When the validation fails the Presentation layer has to show a user-friendly message.
 
 **Automated Testing**  
@@ -59,11 +59,11 @@ The Presentation layer is difficult to test because the own code is tightly coup
 ### 5. Application Layer
 The Application layer is responsible for the application workflow. A common way to model a static workflow is done with Controller classes. In this case you might have an ApplicationController which is initialized during the start-up sequence. When a program function is triggered the ApplicationController might delegate the process of this function to a use case controller.
 
-This layer has the same width as the Presentation layer in Figure 1. The width implies the range of applicability of the layer. Thus, the Application layer is not more reusable than the Presentation layer. This is because the layer is not completely independent of WPF and so it cannot be reused in other application types (e.g. Web Application). Common WPF types found in the Application layer are
+This layer has the same width as the Presentation layer in Figure 1. The width implies the range of applicability of the layer. Thus, the Application layer is not more reusable than the Presentation layer. This is because the layer is not completely independent of WPF and so it cannot be reused in other application types (e.g. Web Application). Common WPF types found in the Application layer are:
 
-* ICommand interface - Command Pattern
-* WeakEventManager class - Weak Events
-* Dispatcher class - Synchronization with the UI Thread
+* `ICommand` interface - Command Pattern
+* `PropertyChangedEventManager` class - Weak Events
+* `Dispatcher` class - Synchronization with the UI Thread
 
 However, even if it’s not totally forbidden to use a type of the WPF Framework in this layer you should avoid using other types as the ones mentioned above.
 
@@ -86,6 +86,8 @@ The motivation of this layer is to separate the UI from the workflow concerns. T
     * System.Drawing
     * System.Windows.Forms
 
+> The forbidden namespace dependencies can be defined in Visual Studio Layerdiagrams. This way the Build servers are able to validate these rules during the architecture validation.
+
 **Automated Testing**  
 This layer should be designed in a way so that you are able to unit test all of the code. It shouldn’t contain unit testing barriers like the Presentation layer does. If unit testing cannot be done with less effort you might review the design of your Application layer.
 
@@ -95,7 +97,7 @@ The domain layer is responsible for the business logic and only for the business
 
 Another reason why you should separate the concerns in this layer is shown by Martin Fowler: “Since the behavior of the business is subject to a lot of change, it’s important to be able to modify, build, and test this layer easily. As a result you’ll want the minimum of coupling from the Domain Model to other layers in the system. [Fowler03]”
 
-Unfortunately, the separation of concerns isn’t that easy to follow with data access strategies. Ideally, a developer working in the domain layer shouldn’t care about how the data is stored in a database or a XML file. The separation of business logic and data access strategies is also known as Persistence Ignorance (PI) or Plain Old CLR Objects (POCO). Modern persistence frameworks try to support this concept but all of them come with some modeling limitations for the business objects. Therefore, you should decide which data access strategies you are going to use before starting to model the business rules.
+Unfortunately, the separation of concerns isn’t that easy to follow with data access strategies. Ideally, a developer working in the domain layer shouldn’t care about how the data is stored in a database or a file. The separation of business logic and data access strategies is also known as Persistence Ignorance (PI) or Plain Old CLR Objects (POCO). Modern persistence frameworks try to support this concept but all of them come with some modeling limitations for the business objects. Therefore, you should decide which data access strategies you are going to use before starting to model the business rules.
 
 Software systems mostly need some kind of validation to ensure that the business logic is working with correct data. These validation rules are defined by the business model and so the Domain layer is the right place to implement them. Just keep in mind that you should avoid to duplicate the validation code between the business objects.
 
