@@ -1,4 +1,3 @@
-# Architecture
 ### 1. Introduction
 This document describes a concrete example architecture for .NET / WPF Rich Client Applications. This architecture doesn’t claim to be the preferable solution in every scenario but you might find the one or other part described here useful for your own software systems.
 
