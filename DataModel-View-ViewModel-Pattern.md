@@ -69,18 +69,18 @@ The WPF Application Framework (WAF) supports the ViewModel and the DataModel pat
 ### 8. Usage
 The WPF Application Framework (WAF) provides some types which helps you to implement this pattern. 
 
-#### DataModel class
-Derive your DataModel implementation from this class. The DataModel class provides an implementation for the INotifyPropertyChanged interface and it comes with a default implementation of a weak event listener. 
+#### Model class
+Derive your DataModel implementation from this class. The Model class provides an implementation for the INotifyPropertyChanged interface. 
 
 #### DelegateCommand class
 This class provides a simple implementation for the ICommand interface. The constructor requires a delegate which is called when the command is executed. A second delegate can be passed to the constructor which is called when the command needs to refresh its state. With the second delegate it is possible to enable or disable the command. The command state refresh is triggered through the RaiseCanExecuteChanged method.
 
 This command implementation is an ideal candidate for the DataModel. By using the DelegateCommand, the DataModel gets informed when it should handle a user interface action (e.g. Button was clicked). You need to expose the commands in the DataModel through properties and bind on them in the View. 
 
-#### ConverterCollection class
-If you need to synchronize a Model collection with an associated DataModel collection then you might find the ConverterCollection useful. It listens to the CollectionChanged event of the Model collection and synchronizes the DataModel collection.
+#### SynchronizingCollection class
+If you need to synchronize a Model collection with an associated DataModel collection then you might find the SynchronizingCollection useful. It listens to the CollectionChanged event of the Model collection and synchronizes the DataModel collection.
 
-The constructor of the ConverterCollection expects the Model collection and a converter delegate which is called when a new DataModel instance needs to be created for a new Model object.
+The constructor of the SynchronizingCollection expects the Model collection and a converter delegate which is called when a new DataModel instance needs to be created for a new Model object.
 
 
 ### 9. Reference
