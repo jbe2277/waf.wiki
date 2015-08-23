@@ -48,7 +48,7 @@ This specific implementation of the ViewModel pattern has the following liabilit
 The WPF Application Framework (WAF) provides some types which helps you to implement this pattern. 
 
 #### ViewModel class
-Derive your ViewModel implementation from this class. The ViewModel class provides a default implementation of a weak event listener and it is responsible that the DataContext of the WPF view gets the instance of your ViewModel. 
+Derive your ViewModel implementation from this class. The ViewModel class is responsible that the DataContext of the WPF view gets the instance of your ViewModel. 
 
 #### IView interface
 All WPF views that are managed by a ViewModel have to implement this interface. You can create your own interface for exposing properties and methods of the View. 
