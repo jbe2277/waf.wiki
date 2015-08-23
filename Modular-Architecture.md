@@ -1,5 +1,5 @@
 ### 1. Introduction
-Applying only the [[Layered Architecture|layered-architecture]] for structuring a large software system into maintainable parts might not be sufficient. The Modular Architecture can solve this issue. It extends the layering by introducing another dimension to separate the software system.
+Applying the [[Layered Architecture|layered-architecture]] for structuring a large software system into maintainable parts might not be enough. The Modular Architecture can solve this issue. It extends the layering by introducing another dimension to separate the software system.
 
 **Separation dimensions**  
 
@@ -16,7 +16,7 @@ Applying the Modular Architecture gives us the following advantages:
 * Provides a simple and clean software structure. 
 * Prevents that unrelated classes depend on each other. 
 * Changing the implementation of a module doesn’t affect other modules. 
-* Reduces the efforts to maintain and extend the software system. This comes of fewer dependencies in the software system. 
+* Reduces the efforts to maintain and extend the software system. This comes because of fewer dependencies in the software system. 
 * Helps to scale the software development to more development teams. A Modular Architecture requires good interfaces between the modules. These interfaces can be used to separate the responsibilities of the development teams. 
 * Developers can concentrate on their own modules and don’t need to understand the implementation of the other modules. They just work with the “documented” interfaces of the other modules. 
 * Simplifies unit testing because dependent modules can be replaced by mock implementations.
@@ -36,7 +36,7 @@ A module contains all software artifacts for a distinct part of the software sys
 **Characteristics**
 
 * A module contains all the types that are necessary to implement the distinct part of the software system. 
-* A module is responsible for all technical aspects. This might include the user interface for the module’s domain or the persistency. Therefore, a module consists of various layers. 
+* A module is responsible for all technical aspects. This can include the user interface or the persistency. Therefore, a module consists of various layers. 
 * A module must not have a direct dependency to another module. 
 * Communication between modules must be decoupled by an Interface. 
 * A module can be replaced by another module without the need to recompile the software system. 
@@ -47,15 +47,16 @@ A module contains all software artifacts for a distinct part of the software sys
 * A module has an assembly reference to another module. As a result, these modules aren’t decoupled of each other. 
 * Avoid creating too much modules in a software system. The overall complexity will rise because the communication between the modules must be decoupled. 
 * A module does not focus on the specific part for which it is responsible for. This results in a negative impact on the understandability and manageability of the code.
+* Avoid that multiple modules work on the same data source (e.g. data base). A module should not be able to influence other modules in any way except through the interfaces.
 
 #### 3.2. Interface
-The interface exposes the public functionality of a module. Different modules can communicate via this interface with each other.
+The interface exposes the public functionality of a module. Modules can communicate via these interfaces with each other.
 
 **Characteristics** 
 
 * An interface contains the types that are necessary to expose the public functionality of one module. 
 * Other modules might use this public functionality. Thus, they have a direct dependency to the interface. 
-* The types can be: 
+* The types used by an interface can be: 
     * Interfaces 
     * Data Transfer Objects (DTO). These are simple immutable objects without any logic. 
     * EventArgs. These classes are similar to DTOs.
@@ -65,7 +66,7 @@ The interface exposes the public functionality of a module. Different modules ca
 **Common Issues** 
 
 * If the interface contains a lot of types then this can be a sign that the module boundaries are not chosen well. Bloating interfaces tighten the coupling between the modules and this lowers the advantages of the Modular Architecture (see 2. Motivation). 
-* Every module that exposes public functionality must provide it’s on interface assemblies. An interface is implemented by only one module but it can be used by any module. 
+* Every module that exposes public functionality must provide it’s on interface assemblies. An interface is implemented by only one module but it can be used by multiple modules. 
 * Avoid exposing the module’s domain objects via the interface. Instead, create a DTO object which contains the required data.
 
 **Quality**  
@@ -85,11 +86,12 @@ The application framework is the foundation for the software system. It contains
 * The application framework might provide reusable types of various layers. Examples: 
     * Presentation layer: Custom controls, global ResourceDictionaries 
     * Domain layer: Custom base class for domain objects
-* The WPF Application Framework (WAF) can also be seen as application framework. It provides types that can be used by all modules (e.g. ViewModel).
+* The WPF Application Framework (WAF) can also be seen as an application framework. It provides types that can be used by all modules (e.g. ViewModel).
+* The number of application frameworks used by a software system is not limited. But I would keep it low for better maintainability.
 
 **Common Issues** 
 
-* Avoid using the application framework to overcome the effort to decouple the module communication. 
+* Avoid using the application framework to overcome the effort for decoupling the module communication. 
 * Do not implement types that are used by only one module. These types should reside within the responsible module.
 
 **Quality**
