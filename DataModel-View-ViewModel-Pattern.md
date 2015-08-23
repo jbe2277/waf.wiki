@@ -54,7 +54,7 @@ The following list contains only collaborations in which the DataModel is involv
 This specific implementation of the DataModel pattern has the following liabilities: 
 
 * The DataModel is dependent on a specific GUI framework. We use the commanding and the weak event concept of WPF. 
-* The DataModel might listen to events (e.g. PropertyChanged events) of the Model. In such a scenario you have to keep the lifecycle of the DataModel and the Model in mind. When the Model lives longer as the DataModel it is essential to unwire the event or to use weak events so that the garbage collector is able to remove the DataModel instance. The WPF Application Framework (WAF) supports weak events with the DataModel base class.
+* The DataModel might listen to events (e.g. PropertyChanged events) of the Model. In such a scenario you have to keep the lifecycle of the DataModel and the Model in mind. When the Model lives longer as the DataModel it is essential to unwire the event or to use weak events so that the garbage collector is able to remove the DataModel instance.
 
 
 ### 7. ViewModel vs. DataModel
