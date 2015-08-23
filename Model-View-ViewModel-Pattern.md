@@ -15,6 +15,7 @@ A popular description of this design pattern is done by Martin Fowler. In his ar
 ### 3. Structure
 The following UML class diagram shows the collaborating classes of this design pattern in a logical layered architecture.
 
+![Figure 1: The structure of the Model-View-ViewModel Pattern](https://github.com/jbe2277/waf/blob/wiki/images/mvvm-pattern.png)  
 _Figure 1: The structure of the Model-View-ViewModel Pattern_
 
 ### 4. Participants
