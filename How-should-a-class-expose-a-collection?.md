@@ -3,27 +3,29 @@ Exposing collections is a task that developers have to implement very often. A l
 
 #### Example 1
 
-    public class AddressBook
+```C#
+public class AddressBook
+{
+    private readonly List<Contact> contacts;
+
+    public AddressBook()
     {
-        private readonly List<Contact> contacts;
-    
-        public AddressBook()
-        {
-            this.contacts = new List<Contact>();
-        }
-    
-        public IReadOnlyList<Contact> Contacts { get { return contacts; } }
-    
-        public void AddContact(Contact contact)
-        {
-            contacts.Add(contact);
-        }
-    
-        public void RemoveContact(Contact contact)
-        {
-            contacts.Remove(contact);
-        }
+        this.contacts = new List<Contact>();
     }
+
+    public IReadOnlyList<Contact> Contacts { get { return contacts; } }
+
+    public void AddContact(Contact contact)
+    {
+        contacts.Add(contact);
+    }
+
+    public void RemoveContact(Contact contact)
+    {
+        contacts.Remove(contact);
+    }
+}
+```
 
 * **Do** use the interface IReadOnlyList\<T\> or IReadOnlyCollection\<T\> to expose a collection. 
     * Use IReadOnlyList\<T\> if the item order is important and deterministic. 
@@ -39,17 +41,19 @@ Exposing collections is a task that developers have to implement very often. A l
 
 #### Example 2
 
-    // This example shows how you should NOT expose a collection!
-    public class AddressBook
+```C#
+// This example shows how you should NOT expose a collection!
+public class AddressBook
+{
+    public AddressBook()
     {
-        public AddressBook()
-        {
-            Contacts = new List<Contact>();
-        }
-        
-        // Property should not expose the concrete collection type and avoid providing a public setter.
-        public List<Contact> Contacts { get; set; }
+        Contacts = new List<Contact>();
     }
+  
+    // Property should not expose the concrete collection type and avoid providing a public setter.
+    public List<Contact> Contacts { get; set; }
+}
+```
 
 * **Do** not expose a collection with its concrete type. 
     * If you need to replace the collection type then this is a breaking change. Changing the collection type might become necessary to improve the performance. 
