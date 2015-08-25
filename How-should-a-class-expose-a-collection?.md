@@ -50,7 +50,8 @@ public class AddressBook
         Contacts = new List<Contact>();
     }
   
-    // Property should not expose the concrete collection type and avoid providing a public setter.
+    // Property should not expose the concrete collection type
+    // and avoid providing a public setter.
     public List<Contact> Contacts { get; set; }
 }
 ```
