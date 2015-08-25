@@ -5,3 +5,36 @@
 * [[DataModel-View-ViewModel Pattern]]
 * [Introduction of the IoC container concept](http://www.berchtel.com/archive/diplomathesis/html/04-fundamentals.html#Chapter4.2)
 
+
+### Waf Knowledge Base
+#### Foundation
+* [[How should a class expose a collection?]]
+* [[Implementing and usage of INotifyPropertyChanged]]
+* [[Cache Pattern]]
+* [[Object.ToString and IFormattable]]
+
+#### Asynchronous Programming
+* [[Freezable Pattern]]
+* [[Throttling to improve responsiveness]]
+* [[Unobserved Exceptions]]
+* [[Exception Handling]]
+
+#### Localization
+* [[CurrentCulture vs. CurrentUICulture]]
+* [[Localize a WPF Application]]
+* [[Should exception messages be localized?]]
+
+#### WPF (Windows Presentation Foundation)
+* [[WPF Design Time Support (Part 1)]]
+* [[WPF Design Time Support (Part 2)]]
+* [[WPF Design Time and Internet Security]]
+
+#### Interoperability
+* [[Using Windows Runtime in a .NET desktop application]]
+* [[Create an Any CPU Wrapper with PInvoke]]
+* [[Integrate a CPU dependent assembly into an Any CPU Application]]
+
+#### Misc
+* [[Microsoft .NET Technology Guidance]]
+* [[Improve startup time with the Multicore JIT]]
+* [[Automatic Equals and GetHashCode of Properties]]
