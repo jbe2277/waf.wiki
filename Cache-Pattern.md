@@ -13,7 +13,10 @@ public class Cache<T>
         
     public Cache(Func<T> valueFactory)
     {
-        if (valueFactory == null) { throw new ArgumentNullException("valueFactory"); }
+        if (valueFactory == null) 
+        { 
+            throw new ArgumentNullException("valueFactory"); 
+        }
         this.valueFactory = valueFactory;
         this.isDirty = true;
     }
