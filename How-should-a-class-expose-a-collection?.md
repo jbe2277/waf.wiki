@@ -28,13 +28,20 @@ public class AddressBook
 ```
 
 * **Do** use the interface IReadOnlyList\<T\> or IReadOnlyCollection\<T\> to expose a collection. 
+
     * Use IReadOnlyList\<T\> if the item order is important and deterministic. 
-    * Use IReadOnlyCollection\<T\> if the item order is not important. 
+
+    * Use IReadOnlyCollection\<T\> if the item order is not important.
+
 * **Do** provide methods for manipulating the collection. 
+
     * This way you keep the control about manipulating the collection. 
+
     * The methods could do more than just calling the respective collection method.  
-      _Example:_ In some scenarios Add could be responsible to set a unique name to the newly added item. 
+      _Example:_ In some scenarios Add could be responsible to set a unique name to the newly added item.
+
 * **Avoid** using the interface IEnumerable\<T\> to expose a collection.
+
     * This interface does not define any guarantee that multiple enumerations perform well. If the IEnumerable\<T\> represents a query then every enumeration execute the query again. Developers that get an instance of IEnumerable\<T\> do not know if it represents a collection or a query.  
       _Note:_ ReSharper has a code inspection rule for “Possible multiple enumeration of IEnumerable”.
 
@@ -57,11 +64,15 @@ public class AddressBook
 ```
 
 * **Do** not expose a collection with its concrete type. 
-    * If you need to replace the collection type then this is a breaking change. Changing the collection type might become necessary to improve the performance. 
-    * You lose the control about manipulating the collection. If external code gets the concrete collection type then it can manipulate the collection directly. 
-* **Avoid** that external code can replace the collection instance from outside.
-    * External code should not be responsible to choose the best collection type for the class.
 
+    * If you need to replace the collection type then this is a breaking change. Changing the collection type might become necessary to improve the performance. 
+
+    * You lose the control about manipulating the collection. If external code gets the concrete collection type then it can manipulate the collection directly. 
+
+* **Avoid** that external code can replace the collection instance from outside.
+
+    * External code should not be responsible to choose the best collection type for the class.  
+      
 
 #### Scenario: Threading
 
