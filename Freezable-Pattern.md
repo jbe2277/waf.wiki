@@ -28,7 +28,8 @@ public abstract class Freezable
     {
         if (isFrozen)
         {
-            throw new InvalidOperationException("The object is frozen and must not be modified anymore.");
+            throw new InvalidOperationException(
+                "The object is frozen and must not be modified anymore.");
         }
     }
 }
