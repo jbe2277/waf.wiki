@@ -30,7 +30,7 @@ However, in my experience the design decision for this exception handling simpli
 
  In some scenarios it is better to call an asynchronous method in a synchronous (blocking) way. This might be because we know that the method never takes much time and it would need a lot code to ensure that the user cannot continue to work with the user interface (e.g. avoid re-entrance or race conditions). We can do this by calling the `Task.Wait` method. But then we have to write the more complex exception handling code which investigates all inner exceptions of the AggregateException (see code snipped above).
 
-If we would like to write the exception handling code in the same way as we would do with the “await” keyword then we have to call the following method:
+If we would like to write the exception handling code in the same way as we would do with the `await` keyword then we have to call the following method:
 
 ```C#
 task.GetAwaiter().GetResult();    // instead of task.Wait();
