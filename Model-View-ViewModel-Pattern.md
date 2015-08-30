@@ -59,9 +59,9 @@ This class provides a simple implementation for the ICommand interface. The cons
 This command implementation is an ideal candidate for the ViewModel class. By using the DelegateCommand, the ViewModel gets informed when it should handle a user interface action (e.g. Button was clicked). You need to expose the commands in the ViewModel through properties and bind on them in the View.
 
 ### 8. Reference
-* Martin Fowler – Presentation Model: http://martinfowler.com/eaaDev/PresentationModel.html 
-* MSDN - Presentation Model: http://msdn.microsoft.com/en-us/library/dd458863.aspx 
+* [Martin Fowler – Presentation Model](http://martinfowler.com/eaaDev/PresentationModel.html)
+* [MSDN - Presentation Model](http://msdn.microsoft.com/en-us/library/dd458863.aspx)
 * PoEA – Patterns of Enterprise Architecture by Martin Fowler 
 * GoF – Design Patterns by Erich Gamma, Richard Helm, Ralph Johnson and John M. Vlissides 
-* MSDN – Commanding Overview: http://msdn.microsoft.com/en-us/library/ms752308.aspx 
-* MSDN – WeakEvent Patterns: http://msdn.microsoft.com/en-us/library/aa970850.aspx
+* [MSDN – Commanding Overview](http://msdn.microsoft.com/en-us/library/ms752308.aspx)
+* [MSDN – WeakEvent Patterns](http://msdn.microsoft.com/en-us/library/aa970850.aspx)
