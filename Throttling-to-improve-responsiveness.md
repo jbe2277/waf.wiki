@@ -9,11 +9,12 @@ private double lastUserSliderValue;
 
 public PlayerView()
 {
-    throttledSliderValueChangedAction = new ThrottledAction(ThrottledSliderValueChangedAction, 
-        TimeSpan.FromMilliseconds(100));
+    throttledSliderValueChangedAction = new ThrottledAction(
+        ThrottledSliderValueChangedAction, TimeSpan.FromMilliseconds(100));
 }
 
-private void PositionSliderValueChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+private void PositionSliderValueChanged(object sender, 
+    RoutedPropertyChangedEventArgs<double> e)
 {
     lastUserSliderValue = e.NewValue;
     throttledSliderValueChangedAction.InvokeAccumulated();
@@ -37,7 +38,8 @@ public class ThrottledAction
     private readonly TimeSpan dueTime;
     private volatile bool isRunning;
 
-    public ThrottledAction(Action action) : this(action, TimeSpan.FromMilliseconds(10))
+    public ThrottledAction(Action action) 
+        : this(action, TimeSpan.FromMilliseconds(10))
     {
     }
 
@@ -70,7 +72,8 @@ public class ThrottledAction
             isRunning = false;
         }
             
-        Task.Factory.StartNew(action, CancellationToken.None, TaskCreationOptions.DenyChildAttach, taskScheduler);
+        Task.Factory.StartNew(action, CancellationToken.None, 
+            TaskCreationOptions.DenyChildAttach, taskScheduler);
     }
 }
 ```
