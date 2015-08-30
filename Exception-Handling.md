@@ -3,7 +3,10 @@ Unhandled exceptions thrown in a task are propagated back via the Task object. B
 #### Handle all Exceptions thrown by a Task
 
 ```C#
-Task task = Task.Factory.StartNew(() => { throw new UnauthorizedAccessException(); }); 
+Task task = Task.Factory.StartNew(() => 
+{ 
+    throw new UnauthorizedAccessException(); 
+}); 
 try
 {
     task.Wait();
