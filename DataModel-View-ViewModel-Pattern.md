@@ -86,5 +86,5 @@ The constructor of the SynchronizingCollection expects the Model collection and 
 ### 9. Reference
 * PoEA – Patterns of Enterprise Architecture by Martin Fowler 
 * GoF – Design Patterns by Erich Gamma, Richard Helm, Ralph Johnson and John M. Vlissides 
-* MSDN – Commanding Overview:  http://msdn.microsoft.com/en-us/library/ms752308.aspx 
-* MSDN – WeakEvent Patterns:  http://msdn.microsoft.com/en-us/library/aa970850.aspx
+* [MSDN – Commanding Overview](http://msdn.microsoft.com/en-us/library/ms752308.aspx)
+* [MSDN – WeakEvent Patterns](http://msdn.microsoft.com/en-us/library/aa970850.aspx)
