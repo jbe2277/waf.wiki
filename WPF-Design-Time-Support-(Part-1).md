@@ -9,7 +9,8 @@ xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
 xmlns:dd="clr-namespace:Waf.Writer.Presentation.DesignData"
 mc:Ignorable="d" d:DesignHeight="300" d:DesignWidth="500"
-d:DataContext="{d:DesignInstance dd:SampleStartViewModel, IsDesignTimeCreatable=True}"
+d:DataContext="{d:DesignInstance dd:SampleStartViewModel, 
+    IsDesignTimeCreatable=True}"
 ```
 
 * The XML namespace `d` defines the design time extension of the WPF designer. The namespace definition reveals that this feature was originally developed for Blend. Visual Studio supports it fully since the version 2012. 
@@ -23,7 +24,8 @@ d:DataContext="{d:DesignInstance dd:SampleStartViewModel, IsDesignTimeCreatable=
 
 public class SampleStartViewModel : StartViewModel
 {
-    public SampleStartViewModel() : base(new MockStartView(), new MockFileService())
+    public SampleStartViewModel() : base(new MockStartView(), 
+        new MockFileService())
     {
         ((MockFileService)FileService).RecentFileList = new RecentFileList();
         FileService.RecentFileList.AddFile(
