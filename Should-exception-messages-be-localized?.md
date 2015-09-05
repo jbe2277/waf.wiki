@@ -39,15 +39,18 @@ public abstract class LocalizableException : Exception
 
     protected LocalizableException() : this(null, null, null) { }
 
-    protected LocalizableException(string message, string displayMessage) : this(message, displayMessage, null) { }
+    protected LocalizableException(string message, string displayMessage) 
+        : this(message, displayMessage, null) { }
 
-    protected LocalizableException(string message, string displayMessage, Exception innerException) 
+    protected LocalizableException(string message, string displayMessage, 
+        Exception innerException) 
         : base(message, innerException)
     {
         this.displayMessage = displayMessage;
     }
 
-    protected LocalizableException(SerializationInfo info, StreamingContext context)
+    protected LocalizableException(SerializationInfo info, 
+        StreamingContext context)
         : base(info, context)
     {
         displayMessage = info.GetString("DisplayMessage");
@@ -55,7 +58,8 @@ public abstract class LocalizableException : Exception
 
     public string DisplayMessage { get { return displayMessage; } }
 
-    public override void GetObjectData(SerializationInfo info, StreamingContext context)
+    public override void GetObjectData(SerializationInfo info, 
+        StreamingContext context)
     {
         base.GetObjectData(info, context);
         info.AddValue("DisplayMessage", displayMessage);
