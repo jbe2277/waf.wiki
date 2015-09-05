@@ -42,13 +42,15 @@ Windows allows to set this culture to a different value. By default the CurrentU
 ```C#
 // The default value for CurrentCulture comes from Windows.
 Console.WriteLine(CultureInfo.CurrentCulture);
-Console.WriteLine(string.Format(CultureInfo.CurrentCulture, "{0:G}", new DateTime(2014, 7, 5, 13, 12, 11)));
+Console.WriteLine(string.Format(CultureInfo.CurrentCulture, "{0:G}", 
+    new DateTime(2014, 7, 5, 13, 12, 11)));
 Console.WriteLine(string.Format(CultureInfo.CurrentCulture, "{0:C}", 123456));
 
 // Change the CurrentCulture for all threads.
 CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("de-AT");
 Console.WriteLine(CultureInfo.CurrentCulture);
-Console.WriteLine(string.Format(CultureInfo.CurrentCulture, "{0:G}", new DateTime(2014, 7, 5, 13, 12, 11)));
+Console.WriteLine(string.Format(CultureInfo.CurrentCulture, "{0:G}", 
+    new DateTime(2014, 7, 5, 13, 12, 11)));
 Console.WriteLine(string.Format(CultureInfo.CurrentCulture, "{0:C}", 123456));
 ```
 
