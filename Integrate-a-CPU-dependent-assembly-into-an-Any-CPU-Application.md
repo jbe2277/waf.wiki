@@ -1,7 +1,15 @@
 External (3rd party) assemblies comes sometimes with a CPU Platform dependency because they use some native method calls. If the .NET Application uses the Any CPU configuration then the Compiler warns that Any CPU assemblies should not refer CPU dependent assemblies:
 
 ```
-Warning: There was a mismatch between the processor architecture of the project being built "MSIL" and the processor architecture of the reference "D:\Dev\AssemblyMixTest\ClassLibraryX64\bin\Debug\ClassLibraryX64.dll", "AMD64". This mismatch may cause runtime failures. Please consider changing the targeted processor architecture of your project through the Configuration Manager so as to align the processor architectures between your project and references, or take a dependency on references with a processor architecture that matches the targeted processor architecture of your project.
+Warning: There was a mismatch between the processor architecture of the 
+project being built "MSIL" and the processor architecture of the reference 
+"D:\Dev\AssemblyMixTest\ClassLibraryX64\bin\Debug\ClassLibraryX64.dll", 
+"AMD64". This mismatch may cause runtime failures. Please consider changing 
+the targeted processor architecture of your project through the 
+Configuration Manager so as to align the processor architectures between 
+your project and references, or take a dependency on references with 
+a processor architecture that matches the targeted processor architecture 
+of your project.
 ```
 
 I prefer to keep the .NET Applications in the Any CPU configuration. This topic shows an approach to load the right assemblies depending on the target CPU architecture.
