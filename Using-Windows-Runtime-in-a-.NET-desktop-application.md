@@ -17,7 +17,8 @@ Enabling this support must be done by editing the Visual Studio project file. Se
 Now reload the project and add a reference. In the dialog select the category “Windows” and select “Windows” in the list. A second reference is required for the mapping of Windows Runtime types to .NET types. Open the “Reference” dialog a second time and add the following assembly via Browse:
 
 ```
-C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETCore\v4.5.1\System.Runtime.WindowsRuntime.dll
+C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETCore\
+v4.5.1\System.Runtime.WindowsRuntime.dll
 ```
 
 Unfortunately, this assembly reference is added by the relative path location. If the solution is moved into another folder structure or if team colleagues are mapping the source control folders in other folders than this referenced assembly might not be found by the build system. A workaround is to use an MSBuild variable in the project file. Unload the project and edit the project file again. Search for the assembly reference:
