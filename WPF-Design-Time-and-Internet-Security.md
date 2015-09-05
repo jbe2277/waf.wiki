@@ -7,9 +7,15 @@ Xaml Design Window: Invalid Markup
 Output Window (Show output from: General):
 
 ```
-AppData\Local\Microsoft\VisualStudio\12.0\Designer\ShadowCache\ftaqb4jf.oxo\i1wxe4ul.e2l\WpfApplicationFramework.dll
+AppData\Local\Microsoft\VisualStudio\12.0\Designer\ShadowCache\ftaqb4jf.oxo\
+i1wxe4ul.e2l\WpfApplicationFramework.dll
     
-An attempt was made to load an assembly from a network location which would have caused the assembly to be sandboxed in previous versions of the .NET Framework. This release of the .NET Framework does not enable CAS policy by default, so this load may be dangerous. If this load is not intended to sandbox the assembly, please enable the loadFromRemoteSources switch. See http://go.microsoft.com/fwlink/?LinkId=155569 for more information.
+An attempt was made to load an assembly from a network location which would 
+have caused the assembly to be sandboxed in previous versions of the 
+.NET Framework. This release of the .NET Framework does not enable CAS policy 
+by default, so this load may be dangerous. If this load is not intended to 
+sandbox the assembly, please enable the loadFromRemoteSources switch. 
+See http://go.microsoft.com/fwlink/?LinkId=155569 for more information.
 ```
 
 The message is misleading because the Designer does not attempt to load an assembly from a network location. Instead, all files downloaded from the internet are marked by Windows as _Blocked_ files. It seems that the WPF Xaml Designer is not able to load assemblies that were _Blocked_ by Windows.
