@@ -35,6 +35,5 @@
 * [[Integrate a CPU dependent assembly into an Any CPU Application]]
 
 #### Misc
-* [[Microsoft .NET Technology Guidance]]
 * [[Improve startup time with the Multicore JIT]]
 * [[Automatic Equals and GetHashCode of Properties]]
