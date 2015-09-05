@@ -22,13 +22,15 @@ internal class NativeWrapper : INativeWrapper
 
     private static class NativeDll64
     {
-        [DllImport(@"x64\NativeLibrary.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+        [DllImport(@"x64\NativeLibrary.dll", 
+            CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
         internal static extern int Foo(string baz);
     }
 
     private static class NativeDll86
     {
-        [DllImport(@"x86\NativeLibrary.dll", CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
+        [DllImport(@"x86\NativeLibrary.dll", 
+            CallingConvention = CallingConvention.Cdecl, CharSet = CharSet.Ansi)]
         internal static extern int Foo(string baz);
     }
 }
