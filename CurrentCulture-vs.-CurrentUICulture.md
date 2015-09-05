@@ -14,6 +14,8 @@ The CurrentUICulture defines the display language of the application. It is used
 
 In the Control Panel this setting is the primary language. In Windows 7 and older Windows versions this looks different but provides the same functionality.
 
+![Windows Control Panel - Language](https://github.com/jbe2277/waf/raw/wiki/images/windows-language.png)
+
 ```C#
 // The default value for CurrentUICulture comes from Windows.
 Console.WriteLine(CultureInfo.CurrentUICulture);
@@ -38,6 +40,8 @@ Console.WriteLine(LocalizationTest.Properties.Resources.HelloWorld);
 The CurrentCulture setting is responsible for formatting and parsing of values. Additionally, it is used to control culture-aware implementations of sorting or comparison algorithms. 
 
 Windows allows to set this culture to a different value. By default the CurrentUICulture and CurrentCulture are the same but the user can change this.
+
+![Windows Control Panel - Region](https://github.com/jbe2277/waf/raw/wiki/images/windows-formats.png)
 
 ```C#
 // The default value for CurrentCulture comes from Windows.
