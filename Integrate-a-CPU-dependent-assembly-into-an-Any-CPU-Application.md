@@ -39,7 +39,8 @@ public App()
 private Assembly AssemblyResolveHandler(object sender, ResolveEventArgs e)
 {
     var platformDirectory = Environment.Is64BitProcess ? @"x64" : @"x86";
-    var libPath = Path.Combine(AppDomain.CurrentDomain.SetupInformation.ApplicationBase, 
+    var libPath = Path.Combine(
+            AppDomain.CurrentDomain.SetupInformation.ApplicationBase, 
             platformDirectory);
     var assemblyFile = e.Name.Split(',').First() + ".dll";
     var path = Path.Combine(libPath, assemblyFile);
