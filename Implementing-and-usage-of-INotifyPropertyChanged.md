@@ -164,7 +164,8 @@ public class Patient : Person
     {
         base.OnPropertyChanged(e);
 
-        if (e.PropertyName == nameof(Weight) || e.PropertyName == nameof(Height))
+        if (e.PropertyName == nameof(Weight) 
+            || e.PropertyName == nameof(Height))
         {
             RaisePropertyChanged(nameof(BodyMassIndex));
         }
