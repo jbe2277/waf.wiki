@@ -63,7 +63,7 @@ public class AddressBook
 }
 ```
 
-* **Do** not expose a collection with its concrete type. 
+* **Do not** expose a collection with its concrete type. 
 
     * If you need to replace the collection type then this is a breaking change. Changing the collection type might become necessary to improve the performance. 
 
