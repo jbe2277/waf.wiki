@@ -1,4 +1,4 @@
-The Freezable Pattern helps to prevent Race Conditions in asynchronous code. It defines an object that can be changed into an immutable (frozen) state. In the frozen state it is save to pass this object to other threads.
+The Freezable Pattern helps to prevent Race Conditions in asynchronous code. It defines an object that can be changed into an immutable (frozen) state. It is save to pass this object to other threads when it is in the frozen state.
 
 The object’s internal state can be modified until it is marked as frozen. When the object is frozen then it stays in this immutable state as long the object lives. It is not possible to unfreeze the object so that the internal state can be modified again. If a writeable version of a frozen object is needed then a common approach is to create a clone of it.
 
@@ -49,6 +49,10 @@ public class Person : Freezable
     }
 ...
 ```
+
+
+#### Disadvantages
+The pattern should be used with care because the implementation must ensure that first the freeze state is checked before the object’s state is going to be changed. Furthermore, the code is responsible that the object is put into the frozen state before it is passed to other threads. 
 
 
 #### Known uses
