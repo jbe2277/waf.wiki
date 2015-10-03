@@ -59,6 +59,10 @@ The pattern should be used with care because the implementation must ensure that
 Microsoft uses this pattern in WPF. Examples of freezable objects include brushes, pens, transformations, geometries, and animations.
 
 
+#### Alternatives
+* Data Transfer Object (DTO)
+
+
 #### Further readings
 1. [Wikipedia: Race Condition](http://en.wikipedia.org/wiki/Race_condition)
 2. [WPF Freezable Objects Overview](http://msdn.microsoft.com/en-us/library/ms750509.aspx)
