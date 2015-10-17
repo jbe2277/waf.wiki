@@ -26,7 +26,7 @@ catch (AggregateException ex)
 }
 ```
 
-However, in my experience the design decision for this exception handling simplification was a good one. Until now I had never the need to handle all exceptions. It was sufficient for my scenarios to investigate just the first one because it was mostly the only one.
+However, in my experience the design decision for this exception handling simplification when using `await` was a good one. Until now I had never the need to handle all exceptions. It was sufficient for my scenarios to investigate just the first one because it was mostly the only one.
 
  In some scenarios it is better to call an asynchronous method in a synchronous (blocking) way. This might be because we know that the method never takes much time and it would need a lot code to ensure that the user cannot continue to work with the user interface (e.g. avoid re-entrance or race conditions). We can do this by calling the `Task.Wait` method. But then we have to write the more complex exception handling code which investigates all inner exceptions of the AggregateException (see code snipped above).
 
