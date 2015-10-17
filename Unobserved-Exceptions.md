@@ -15,9 +15,9 @@ catch (InvalidOperationException)
 }
 ```
 
-A Task comes with the concept of _unobserved_ Exceptions. Exceptions that are not handled within the Task are stored and marked as unobserved. The joining code can observe the exception in various ways:
+A Task comes with the concept of _unobserved_ exceptions. Exceptions that are not handled within the Task are stored and marked as unobserved. The joining code can observe the exception in various ways:
 * Explicitly: Read the Task.Exception property 
-* Implicitly: Use the await keyword or call one of the blocking methods on the Task (e.g. Task.Wait())
+* Implicitly: Use the await keyword or call one of the blocking methods on the Task (e.g. `Task.Wait()`)
 
 If the code never observes a Task’s exception and the Task is not used (referenced) anymore then the GarbageCollector calls the finalizer of the Task object. The finalizer raises the `TaskScheduler.UnobservedTaskException` event that allows the application to observe the exception as a last chance. This event could also be used to log unobserved exceptions.
 
@@ -35,7 +35,7 @@ I believe the new behavior is dangerous because this way a developer might miss 
 </configuration>
 ```
 
-Microsoft recommends to activate this option (see MSDN Blog). In my opinion this should still be the default option. Always try to activate this option. There is one exception. If you need to use a library that does not carefully catch all the exceptions then you have switch back to the default behavior.
+Microsoft recommends to activate this option (see MSDN Blog). In my opinion this should still be the default option. Always try to activate this option. But if you need to use a library that does not carefully catch all the exceptions then you must switch back to the default .NET 4.5 behavior.
 
 
 #### Further readings
