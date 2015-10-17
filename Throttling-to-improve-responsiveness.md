@@ -1,7 +1,7 @@
 Throttling helps to improve the responsiveness of an application by delaying a method call and skipping all additional calls of this method during the delay.
 
 #### Example
-The Waf Music Manager uses the WPF Slider Control to represent the current position of the playing music file. The `Slider` provides the `ValueChanged` event to listen for the slider position changes. But this event is raised very often when a user moves the slider. However, repositioning the current playing music file via the `MediaPlayer` should not be done multiple times within some milliseconds. Throttling is used so that at maximum every 100 milliseconds the position of the `MediaPlayer` is updated.
+The [Waf Music Manager](http://wmm.codeplex.com) uses the WPF Slider Control to represent the current position of the playing music file. The `Slider` provides the `ValueChanged` event to listen for the slider position changes. But this event is raised very often when a user moves the slider. However, repositioning the current playing music file via the `MediaPlayer` should not be done multiple times within some milliseconds. Throttling is used so that at maximum every 100 milliseconds the position of the `MediaPlayer` is updated.
 
 ```C#
 private readonly ThrottledAction throttledSliderValueChangedAction;
@@ -45,7 +45,8 @@ public class ThrottledAction
 
     public ThrottledAction(Action action, TimeSpan dueTime)
     {
-        this.taskScheduler = TaskScheduler.FromCurrentSynchronizationContext();
+        this.taskScheduler = TaskScheduler
+                .FromCurrentSynchronizationContext();
         this.timer = new Timer(TimerCallback);
         this.action = action;
         this.dueTime = dueTime;
@@ -80,7 +81,7 @@ public class ThrottledAction
 
 
 #### Implementation notes
-> The WPF Application Framework (WAF) comes with an implementation of the ThrottledAction class since version 3.1.
+> The WPF Application Framework (WAF) comes with a more advanced implementation of the ThrottledAction class since version 3.1.
 
 * The method call will run synchronized when a synchronization context exists. Therefore, the method call will run in the Dispatcher UI thread when the ThrottledAction is used in a WPF application. 
 * It is not possible to pass method arguments within the `InvokeAccumulated` method. This design decision was made because the passed argument values might be outdated at the time when the throttled method will be called. 
