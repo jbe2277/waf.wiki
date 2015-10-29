@@ -14,7 +14,7 @@ Enabling this support must be done by editing the Visual Studio project file. Se
 </PropertyGroup>
 ```
 
-Now reload the project and add a reference. In the dialog select the category “Windows” and select “Windows” in the list. A second reference is required for the mapping of Windows Runtime types to .NET types. Open the “Reference” dialog a second time and add the following assembly via Browse:
+Now reload the project and add a reference. In the dialog select the category Windows and select `Windows` in the list. A second reference is required for the mapping of Windows Runtime types to .NET types. Open the “Reference” dialog a second time and add the following assembly via Browse:
 
 ```
 C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETCore\
@@ -43,7 +43,16 @@ var folder = await StorageFolder.GetFolderFromPathAsync(@"C:\Users");
 Console.WriteLine(folder.DisplayName);
 ```
 
-> Note: The examples above are targeting Windows 8.1. If you need to support Windows 8.0 as well then replace the TargetPlatformVersion with the version 8.0.
+
+#### Windows 10
+
+Use the TargetPlatformVersion with the version number 10. Furthermore, adding the `Windows` reference must be done in the project file directly. Add the following reference:
+
+```XML
+<Reference Include="Windows">
+  <HintPath>$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\Windows.winmd</HintPath>
+</Reference>
+```
 
 
 #### Further readings
