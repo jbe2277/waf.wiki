@@ -3,11 +3,11 @@ This article describes how a WPF Application can be localized. Please read the p
 
 #### Display language (CurrentUICulture) 
 
-The official way to localize a WPF Application is by parsing the compiled XAML (=> BAML) file to extract the used string resources. Microsoft provides the _LocBaml_ tool that can do the parsing but this tool is after about nearly 10 years still _not production-ready_. 
+The official way to localize a WPF Application is by parsing the compiled XAML (=> BAML) file to extract the used string resources. Microsoft provides the _LocBaml_ tool that can do the parsing but this tool is after about 10 years still _not production-ready_. 
 
 If you use this approach then please keep in mind that it can only localize string resources which are defined within a XAML source file. If you want to localize messages defined in C# code (e.g. validation messages) then it does not work. 
 
-An alternative is to use the classic ResX files to localize a WPF Application. The advantages of this approach are:
+An alternative method is to use the classic ResX files to localize a WPF Application. The advantages of this approach are:
 * Visual Studio comes with a Designer to edit the resource (ResX) files. 
 * This approach is used by other technologies as well (e.g. ASP .NET, Windows Forms, Console Applications). 
 * It can be used everywhere (e.g. in XAML, in C#). 
