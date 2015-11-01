@@ -1,4 +1,4 @@
-This article should help to decide if exception messages should be localized. The focus here are .NET applications. Thus, it is interesting to see that Microsoft has decided to go with localized exception messages. This decision is documented in the MSDN: 
+This article should help to decide if exception messages should be localized. The focus here are .NET applications. It is interesting to see that Microsoft has decided to go with localized exception messages. This decision is documented in the MSDN: 
 
 > Include a localized description string in every exception. The error message that the user sees is derived from the description string of the exception that was thrown, and not from the exception class. [1] 
 
@@ -27,7 +27,7 @@ I agree with Microsoft’s design decision that error codes should be avoided:
 
 #### Conclusion 
 
-In my opinion exception messages should not be localized. These messages ought to provide information for developers and not the users. 
+In my opinion exception messages should **not** be localized. These messages ought to provide information for developers and not the users. 
 
 I use a separate Exception base class if the exception should contain a user-friendly error message as well. It can be less effort to use the LocalizableException base class than to introduce error handling code that interprets the exception types and provides user-friendly error messages.
 
