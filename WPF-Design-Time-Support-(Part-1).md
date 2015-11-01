@@ -29,11 +29,11 @@ public class SampleStartViewModel : StartViewModel
     {
         ((MockFileService)FileService).RecentFileList = new RecentFileList();
         FileService.RecentFileList.AddFile(
-            @"C:\Users\Admin\My Documents\Document 1.rtf");
+            @"C:\Users\Admin\Docs\Document 1.rtf");
         FileService.RecentFileList.AddFile(
-            @"C:\Users\Admin\My Documents\WPF Application Framework (WAF).rtf");
+            @"C:\Users\Admin\Docs\WPF Application Framework (WAF).rtf");
         FileService.RecentFileList.AddFile(
-            @"C:\Users\Admin\My Documents\WAF Writer\Readme.rtf");
+            @"C:\Users\Admin\Docs\WAF Writer\Readme.rtf");
         FileService.RecentFileList.RecentFiles.First().IsPinned = true;
     }
 
