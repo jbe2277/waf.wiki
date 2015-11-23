@@ -1,4 +1,4 @@
-Overwriting the `Object.Equals` and `Object.GetHashCod`e methods to provide value equality needs a lot boilerplate code. This article shows an approach that creates this code automatically. It uses Expression Trees which allows us to create a fast implementation that comes very close to the performance of one that is implemented by user-written code.
+Overriding the `Object.Equals` and `Object.GetHashCode` methods to provide value equality needs a lot boilerplate code. This article shows an approach that creates this code automatically. It uses Expression Trees which allows us to create a fast implementation that comes very close to the performance of one that is implemented by user-written code.
 
 > Note: On reference types the members considered for Equals and GetHashCode must be immutable. The hash code of an object needs to be constant during the whole life-cycle.
 
