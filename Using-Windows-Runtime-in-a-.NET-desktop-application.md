@@ -46,7 +46,7 @@ Console.WriteLine(folder.DisplayName);
 
 #### Windows 10
 
-Use the TargetPlatformVersion with the version number 10. Furthermore, adding the `Windows` reference must be done in the project file directly. Add the following reference:
+Use the TargetPlatformVersion with the version number `10.0.10586.0`. Furthermore, adding the `Windows` reference must be done in the project file directly. Add the following reference:
 
 ```XML
 <Reference Include="Windows">
