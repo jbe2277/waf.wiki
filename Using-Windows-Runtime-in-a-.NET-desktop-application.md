@@ -1,3 +1,5 @@
+> Note: The open-source application [Waf Music Manager](https://jbe2277.github.io/musicmanager) shows the techniques described in this article.
+
 .NET desktop applications can leverage of the new Windows Runtime API when they run on a Windows 8 or newer. The Windows API reference for Windows Runtime apps show which API can be used within a desktop application (see Requirements section).
 
 ```
