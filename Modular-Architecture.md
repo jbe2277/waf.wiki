@@ -1,3 +1,5 @@
+> Note: The sample application [Waf Information Manager](https://github.com/jbe2277/waf/tree/master/src/System.Waf/Samples/InformationManager) shows the techniques described in this article.
+
 ### 1. Introduction
 Applying the [[Layered Architecture|layered-architecture]] for structuring a large software system into maintainable parts might not be good enough. The Modular Architecture can solve this issue. It extends the layering by introducing another dimension to separate the software system.
 
