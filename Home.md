@@ -11,6 +11,7 @@
 * [[How should a class expose a collection?]]
 * [[Implementing and usage of INotifyPropertyChanged]]
 * [[Cache Pattern]]
+* [[Implement IDisposable]]
 * [[Object.ToString and IFormattable]]
 
 #### Asynchronous Programming
