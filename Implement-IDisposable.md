@@ -13,7 +13,8 @@ The [MSDN Dispose Pattern](https://msdn.microsoft.com/en-us/library/b1yfkh5e.asp
 ```C#
 public class SampleClass : IDisposable
 {
-    private volatile bool isDisposed;  // Use volatile because finalizers are called by a separate Thread
+    // Use volatile because finalizers are called by a separate Thread
+    private volatile bool isDisposed;  
 
     public void Dispose()
     {
@@ -30,7 +31,8 @@ public class SampleClass : IDisposable
         OnDispose(disposing);
         if (disposing)
         {
-            // Cleanup and call Dispose on objects for which this class is responsible here ...
+            // Cleanup and call Dispose on objects for which this class is responsible 
+            // here ...
         }
         // Free unmanaged resources here ...
     }
