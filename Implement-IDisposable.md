@@ -10,6 +10,37 @@ The [MSDN Dispose Pattern](https://msdn.microsoft.com/en-us/library/b1yfkh5e.asp
 * **Keep care** when the method gets called by the finalizer (disposing is false). In this case do not access other objects. These objects might already be finalized because the garbage collector disposes them in an unpredictable order.
 
 
+```C#
+public class SampleClass : IDisposable
+{
+    private volatile bool isDisposed;  // Use volatile because finalizers are called by a separate Thread
+
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    // Call this method from a subclass when you implement a finalizer (destructor).
+    protected void Dispose(bool disposing)
+    {
+        if (isDisposed) { return; }
+        isDisposed = true;
+
+        OnDispose(disposing);
+        if (disposing)
+        {
+            // Cleanup and call Dispose on objects for which this class is responsible here ...
+        }
+        // Free unmanaged resources here ...
+    }
+
+    // Override this method in a subclass to free, release or reset any resources.
+    protected virtual void OnDispose(bool disposing) { }
+}
+```
+
+
 #### Further readings
 1. [MSDN Dispose Pattern](https://msdn.microsoft.com/en-us/library/b1yfkh5e.aspx) 
 2. [MSDN IDisposable Interface](https://msdn.microsoft.com/en-us/library/system.idisposable.aspx)
