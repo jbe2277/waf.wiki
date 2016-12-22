@@ -1,3 +1,15 @@
+The primary use of the `IDisposable` interface is to release unmanaged resources. But it can also be useful for some managed-only cleanup (e.g. removing of event handlers). The usage of this interface is quite attractive because of the `using` C# keyword.
+ 
+The [MSDN Dispose Pattern](https://msdn.microsoft.com/en-us/library/b1yfkh5e.aspx) provides a good introduction on how to implement the interface and how to use it. This article provides some extended guidelines and some minor adaptions of the MSDN description.
+
+* **Avoid** to implement the finalizer (_C# destructor_) because of performance reasons. The finalizer is only needed if the class is directly responsible for releasing unmanaged resources. Prefer the `SafeHandle` class for handling unmanaged resources.
+* **Avoid** to throw exceptions in the dispose implementation. The `using` C# keyword hides the `Dispose` call and therefore an exception is not expected here. Furthermore, `Dispose` might be called from infrastructure code like IoC Containers which do not know how to handle exceptions which are thrown during disposing objects.
+* **Consider** that the `Dispose` method might be called more than once.
+* **Consider** to let the base class be responsible that the protected virtual dispose method is called just once.
+* **Avoid** to provide a `Close` method as alternative for `Dispose`. The .NET Framework uses this approach but it creates more confusion than simplifying the class usage.
+* **Keep care** when the method gets called by the finalizer (disposing is false). In this case do not access other objects. These objects might already be finalized because the garbage collector disposes them in an unpredictable order.
+
+
 #### Further readings
 1. [MSDN Dispose Pattern](https://msdn.microsoft.com/en-us/library/b1yfkh5e.aspx) 
 2. [MSDN IDisposable Interface](https://msdn.microsoft.com/en-us/library/system.idisposable.aspx)
