@@ -38,3 +38,4 @@
 #### Misc
 * [[Improve startup time with the Multicore JIT]]
 * [[Automatic Equals and GetHashCode of Properties]]
+* [Gist - Useful Code Snippets](https://gist.github.com/jbe2277)
