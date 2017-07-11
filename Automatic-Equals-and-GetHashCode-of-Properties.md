@@ -175,3 +175,5 @@ internal static class EquatableHelper
 #### Further readings
 1. Framework Design Guidelines (2nd Edition) by Krzysztof Cwalina and Brad Abrams. [MSDN provides an extract of the book](http://msdn.microsoft.com/en-us/library/vstudio/7h9bszxx.aspx) 
 2. [Member-Wise Equality Without the Boilerplate by Brad Smith](http://www.brad-smith.info/blog/archives/385)
+3. [EquatableHelper.cs](https://gist.github.com/jbe2277/dbd1b554f3613a9d7b8b31fa3c90a61c): This code snippet provides a more complete implementation that supports collections as well.
+ 
