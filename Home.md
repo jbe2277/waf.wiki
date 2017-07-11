@@ -36,6 +36,7 @@
 * [[Integrate a CPU dependent assembly into an Any CPU Application]]
 
 #### Misc
+* [[Tree traversal]]
 * [[Improve startup time with the Multicore JIT]]
 * [[Automatic Equals and GetHashCode of Properties]]
 * [Gist - Useful Code Snippets](https://gist.github.com/jbe2277)
