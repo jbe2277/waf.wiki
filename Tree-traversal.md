@@ -8,7 +8,8 @@ This page describes a generic but simple C# implementation for both algorithms. 
 
 **Implementation**
 ``` C#
-public static IEnumerable<T> BreadthFirstSearch<T>(T item, Func<T, IEnumerable<T>> childSelector)
+public static IEnumerable<T> BreadthFirstSearch<T>(T item, 
+        Func<T, IEnumerable<T>> childSelector)
 {
     var queue = new Queue<T>();
     queue.Enqueue(item);
@@ -23,7 +24,8 @@ public static IEnumerable<T> BreadthFirstSearch<T>(T item, Func<T, IEnumerable<T
     }
 }
 
-public static IEnumerable<T> DepthFirstSearch<T>(T item, Func<T, IEnumerable<T>> childSelector)
+public static IEnumerable<T> DepthFirstSearch<T>(T item, 
+        Func<T, IEnumerable<T>> childSelector)
 {
     var stack = new Stack<T>();
     stack.Push(item);
@@ -69,9 +71,11 @@ internal static void Main()
         });
 		
     // BFS: F, B, G, A, D, I, C, E, H
-    Console.WriteLine("BFS: " + string.Join(", ", BreadthFirstSearch(root, node => node.Children)));
+    Console.WriteLine("BFS: " + string.Join(", ", 
+        BreadthFirstSearch(root, node => node.Children)));
     // DFS: F, B, A, D, C, E, G, I, H
-    Console.WriteLine("DFS: " + string.Join(", ", DepthFirstSearch(root, node => node.Children)));
+    Console.WriteLine("DFS: " + string.Join(", ", 
+        DepthFirstSearch(root, node => node.Children)));
 }
     
 public class Node
