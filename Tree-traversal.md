@@ -41,7 +41,7 @@ public static IEnumerable<T> DepthFirstSearch<T>(T item,
 }
 ```
 
-The two methods traverse the tree and return a sequence of nodes via IEnumerable<T>. This allows to use LINQ queries or their extension methods for any kind of search operation.
+The two methods traverse the tree and return a sequence of nodes via `IEnumerable<T>`. This allows to use LINQ queries or their extension methods for any kind of search operation.
 
 The childSelector is a delegate which returns the children collection of the node.
 
