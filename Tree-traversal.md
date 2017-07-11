@@ -13,7 +13,7 @@ public static IEnumerable<T> BreadthFirstSearch<T>(T item,
 {
     var queue = new Queue<T>();
     queue.Enqueue(item);
-    while (queue.Any())
+    while (queue.Count > 0)
     {
         var next = queue.Dequeue();
         yield return next;
@@ -29,7 +29,7 @@ public static IEnumerable<T> DepthFirstSearch<T>(T item,
 {
     var stack = new Stack<T>();
     stack.Push(item);
-    while (stack.Any())
+    while (stack.Count > 0)
     {
         var next = stack.Pop();
         yield return next;
