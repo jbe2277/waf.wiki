@@ -4,7 +4,7 @@ Tree traversal is the process of visiting each node in a tree data structure. Th
 
 Both algorithms can be further classified by the order on how the nodes are visited.
 
-This page describes a generic but simple C# implementation for both algorithms. They should work well for small trees. Working with larger trees might perform better when using a more sophisticated algorithm which considers the characteristics of the tree.
+This page describes a generic but simple C# implementation for both algorithms. It should work well for small trees. Working with larger trees might perform better when using a more sophisticated algorithm which considers the characteristics of the tree.
 
 **Implementation**
 ``` C#
