@@ -1,4 +1,4 @@
-> Note: The WAF [sample applications](https://github.com/jbe2277/waf/tree/master/src/System.Waf/Samples) shows the techniques described in this article.
+> Note: The WAF [sample applications](https://github.com/jbe2277/waf/tree/master/src/System.Waf/Samples) show the techniques described in this article.
 
 The Visual Studio WPF UI designer and Blend comes with design time support. This helps us to see how the UI will look like during editing the XAML files. Sometimes it is painful to start the application and navigate to a specific view for every single change done in the UI definition. And when we got to the view then we have to ensure that it is filled with some data. Preparing the XAML file to enable design time support with sample data can save us time. Another appreciated feature that comes by using the design time support is IntelliSense for WPF Bindings.
 
