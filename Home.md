@@ -26,6 +26,7 @@
 * [[Should exception messages be localized?]]
 
 #### WPF (Windows Presentation Foundation)
+* [[WPF XAML resources for modular applications]]
 * [[WPF Design Time Support (Part 1)]]
 * [[WPF Design Time Support (Part 2)]]
 * [[WPF Design Time and Internet Security]]
