@@ -30,6 +30,7 @@
 * [[WPF Design Time Support (Part 1)]]
 * [[WPF Design Time Support (Part 2)]]
 * [[WPF Design Time and Internet Security]]
+* [WPF Plugin Sample - Process isolation of Plugins](https://github.com/jbe2277/WpfPluginSample)
 
 #### Interoperability
 * [[Using Windows Runtime in a .NET desktop application]]
