@@ -25,6 +25,9 @@
 * [[Localize a WPF Application]]
 * [[Should exception messages be localized?]]
 
+#### UWP (Universal Windows Platform)
+* [[UWP vs. WPF]]
+
 #### WPF (Windows Presentation Foundation)
 * [[WPF vs. Windows Forms]]
 * [[WPF XAML resources for modular applications]]
