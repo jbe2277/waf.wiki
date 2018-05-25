@@ -21,7 +21,7 @@ public partial class MainWindow : Window
         DispatcherUnhandledExceptionEventArgs e)
     {
         MessageBox.Show("UnhandledException");
-        // App crashes after calling this method if Handled is not set to true.
+        // App crashes after raising this event if Handled is not set to true.
         e.Handled = true;   
     }
 
