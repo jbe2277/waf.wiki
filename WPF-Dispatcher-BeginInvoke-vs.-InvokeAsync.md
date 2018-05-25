@@ -17,10 +17,12 @@ public partial class MainWindow : Window
         Dispatcher.UnhandledException += OnUnhandledException;
     }
 
-    private void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+    private void OnUnhandledException(object sender, 
+        DispatcherUnhandledExceptionEventArgs e)
     {
         MessageBox.Show("UnhandledException");
-        e.Handled = true;   // App crashes after calling this method if Handled is not set to true.
+        // App crashes after calling this method if Handled is not set to true.
+        e.Handled = true;   
     }
 
     private void BeginInvoke1Click(object sender, RoutedEventArgs e)
