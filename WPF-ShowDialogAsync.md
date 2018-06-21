@@ -45,7 +45,8 @@ private async Task ShowDialogAndLoadDataAsync(object ownerWindow)
 private async Task<string> DownloadAsync(CancellationToken cancellationToken)
 {
     var httpClient = new HttpClient();
-    var httpClientTask = httpClient.GetAsync("http://www.google.com", cancellationToken);
+    var httpClientTask = httpClient.GetAsync("http://www.google.com", 
+        cancellationToken);
 
     await Task.Delay(2000, cancellationToken); // Simulate some visible delay
 
@@ -70,7 +71,8 @@ public partial class CustomDialog : Window
 
     public Task ShowDialogAsync(object owner)
     {
-        if (showDialogCompletionSource != null) throw new InvalidOperationException("The dialog is already shown.");
+        if (showDialogCompletionSource != null) 
+            throw new InvalidOperationException("The dialog is already shown.");
         showDialogCompletionSource = new TaskCompletionSource<object>();
         Dispatcher.BeginInvoke(DispatcherPriority.Send, (Action)(() =>
         {
