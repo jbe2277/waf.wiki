@@ -34,6 +34,7 @@
 * [[WPF Design Time Support (Part 1)]]
 * [[WPF Design Time Support (Part 2)]]
 * [[WPF Design Time and Internet Security]]
+* [[WPF ShowDialogAsync]]
 * [[WPF Dispatcher BeginInvoke vs. InvokeAsync]]
 * [WPF Plugin Sample - Process isolation of Plugins](https://github.com/jbe2277/WpfPluginSample)
 
