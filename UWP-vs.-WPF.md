@@ -1,4 +1,6 @@
-This article compares the Universal Windows Platform (UWP) with the Windows Presentation Foundation (WPF). UWP is a new application platform whereas WPF is an UI technology stack. Therefore, in this evaluation WPF is seen in an extended context which considers the application model of a WPF application as well.
+This article compares the Universal Windows Platform (UWP) with the Windows Presentation Foundation (WPF). 
+
+WPF is an UI technology stack based on the .NET Framework. UWP is a complete new application platform which was introduced as an alternative to the classic Win32 application platform. This evaluation compares both technologies on the application platform level.
 
 UWP provides different UI technology stacks for writing UWP Apps. These are:
 * XAML UI and a C# or VB managed backend
@@ -31,10 +33,11 @@ Performance | Managed code is in general slower than native code and requires mo
 Long term support | Yes. WPF is part of the .NET Framework. | Yes. UWP is part of Windows.
 Mature | Yes. This technology is in maintenance mode. Innovative improvements are not expected anymore. | Not yet. This technology is developed actively.
 Tool support | Visual Studio XAML designer; Expression Blend | Visual Studio XAML designer; Expression Blend
-Known drawbacks | <ul><li>The learning curve is quite steep.</li><li>Slower than UWP because of much more managed code.</li></ul> | <ul><li>Distribution and resource access are very limiting.</li></ul>
+Known drawbacks | <ul><li>The learning curve is quite steep.</li><li>WPF Apps are slower than UWP Apps because of the managed code.</li></ul> | <ul><li>Distribution and resource access are very limiting.</li></ul>
 
 Here are some characteristics shared by both technologies:
-* Supporting separation of concerns:
+* Support for _Separation of Concerns_:
+  * Separate language to describe the UI layout (XAML)
   * Powerful databinding allows a cleaner separation of UI and domain logic
   * Command pattern
   * See also [[Model-View-ViewModel Pattern]]
