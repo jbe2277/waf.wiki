@@ -101,7 +101,8 @@ internal static class EquatableHelper
         Expression last = null;
         var equalsMethod = typeof(object)
                 .GetMethod("Equals", BindingFlags.Public | BindingFlags.Static);
-        foreach (var property in type.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+        foreach (var property in type.GetProperties(
+            BindingFlags.Public | BindingFlags.Instance))
         {
             // Boxing is necessary for the call of the Equals method.
             var propertyAccessX = 
