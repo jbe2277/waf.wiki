@@ -144,7 +144,8 @@ internal static class EquatableHelper
 
         Expression last = null;
         Expression nullValue = Expression.Constant(null);
-        foreach (PropertyInfo property in type.GetProperties())
+        foreach (PropertyInfo property in type
+            .GetProperties(BindingFlags.Public | BindingFlags.Instance))
         {
             // Boxing is necessary for the call of the GetHashCode method.
             var propertyAccess = Expression.Convert(
