@@ -41,3 +41,7 @@ Here are some characteristics shared by both technologies:
   * Powerful databinding allows a cleaner separation of UI and domain logic
   * Command pattern
   * See also [[Model-View-ViewModel Pattern]]
+
+
+#### Further readings
+1. [[Using Windows Runtime in a .NET desktop application]]
