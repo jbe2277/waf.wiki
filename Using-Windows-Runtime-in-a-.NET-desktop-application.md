@@ -19,11 +19,11 @@ Windows Runtime was created for Windows Store Apps. Since Windows 10 these appli
   <HintPath>$(MSBuildProgramFiles32)\Reference Assemblies\Microsoft\Framework\.NETCore\v4.5\System.Runtime.WindowsRuntime.dll</HintPath>
 </Reference>
 <Reference Include="Windows">
-  <HintPath>$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\Windows.winmd</HintPath>
+  <HintPath>$(MSBuildProgramFiles32)\Windows Kits\10\UnionMetadata\10.0.17763.0\Windows.winmd</HintPath>
 </Reference>
 ```
 
-> Note: I have replaced the absolute HintPath `C:\Program Files (x86)` with the MSBuild variable `$(MSBuildProgramFiles32)`.
+> Note:<br/>1. The HintPath for Windows includes the Windows SDK version number: 10.0.17763.0. You might need to adapt this number.<br/>2. I have replaced the absolute HintPath `C:\Program Files (x86)` with the MSBuild variable `$(MSBuildProgramFiles32)`.
 
 That is all. The Windows Runtime can be used now in the .NET project. Here is a little example to test if the Windows Runtime integration was successful:
 
