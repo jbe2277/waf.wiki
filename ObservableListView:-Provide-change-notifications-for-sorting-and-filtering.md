@@ -25,7 +25,7 @@ The **Win Application Framework (WAF)** provides the `ObservableListViewCore<T>`
 
 #### WPF implementation
 - There is a separate implementation for using in WPF only scenarios: `ObservableListView<T>` class
-- The difference is that this class uses Weak Events. This way it does not create a memory leak when `Dispose` is not called. This behavior is consistent to WPF Binding and other WPF classes.
+- The difference is that this class uses [Weak Events](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/weak-event-patterns). This way it does not create a memory leak when `Dispose` is not called. This behavior is consistent to WPF Binding and other WPF classes.
 
 #### Sample
 ``` C#
