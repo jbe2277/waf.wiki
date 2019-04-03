@@ -19,7 +19,7 @@ The **Win Application Framework (WAF)** provides the `ObservableListViewCore<T>`
 - When the source collection notifies a change via the `INotifyCollectionChanged` interface (like `ObservableCollection<T>`) then this list view updates automatically.
 - Use the `Update` method to manually update the list view.
 - Filter and Sort can be defined by LINQ expressions.
-- The list view implements the `INotifyCollectionChanged` interface to update its consumer about changes.
+- The list view implements the `INotifyCollectionChanged` interface to update its consumers about changes.
 - No dependency to any UI Framework. So, it can be used with **WPF**, **UWP**, **Xamarin Forms** and any other consumer.
 - Consider calling `Dispose` when the list view is not needed anymore so that the `CollectionChanged` event at the source collection gets unregistered.
 
