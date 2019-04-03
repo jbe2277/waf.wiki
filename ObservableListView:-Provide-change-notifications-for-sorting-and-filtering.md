@@ -13,7 +13,7 @@ But more often the underlying data collection can be modified (e.g. Delete item 
 The **Win Application Framework (WAF)** provides the `ObservableListViewCore<T>`. This class works like the WPF CollectionView but it has no dependency to any UI Framework.
 
 #### ObservableListViewCore
-- Represents an observable list view for filtering and sorting a data (source) collection.
+- Represents an observable list view for filtering and sorting a data collection.
 - Does not manipulate the source collection.
 - Multiple observable list views can be used with the same data collection.
 - When the source collection notifies a change via the `INotifyCollectionChanged` interface (like `ObservableCollection<T>`) then this list view updates automatically.
@@ -29,6 +29,7 @@ The **Win Application Framework (WAF)** provides the `ObservableListViewCore<T>`
 
 #### Sample
 ``` C#
-var listView = new ObservableListViewCore<Person>(personList, null, x => x.Name == filter, x => x.OrderBy(y => y.Name));
+var listView = new ObservableListViewCore<Person>(personList, null, 
+        x => x.Name == filter, x => x.OrderBy(y => y.Name));
 ```
 See also: This class is used by the reference sample applications BookLibrary and InformationManager.
