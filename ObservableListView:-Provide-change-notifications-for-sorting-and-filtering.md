@@ -10,7 +10,7 @@ var result = observableCollection.Where(x => x.Name == filter).OrderBy(x => x.Na
 ```
 But more often the underlying data collection can be modified (e.g. Delete item button) while some sorting or filter is active. The `ObservableCollection<T>` does not support sorting and filtering out of the box. A solution is using the [`CollectionView`](https://docs.microsoft.com/en-us/dotnet/api/system.windows.data.collectionview). It is a layer on top of the data collection which provides sorting and filtering capabilities without manipulating the original collection. The drawback of the CollectionView is that it can only be used by WPF applications. And the usage is cumbersome.
 
-The **Win Application Framework (WAF)** provides the `ObservableListViewCore<T>`. This class works like the WPF CollectionView but it has no dependencies to any UI Framework.
+The **Win Application Framework (WAF)** provides the `ObservableListViewCore<T>`. This class works like the WPF CollectionView but it has no dependency to any UI Framework.
 
 #### ObservableListViewCore
 - Represents an observable list view for filtering and sorting a data (source) collection.
