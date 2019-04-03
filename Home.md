@@ -12,6 +12,7 @@
 * [[Implementing and usage of INotifyPropertyChanged]]
 * [[Cache Pattern]]
 * [[Implement IDisposable]]
+* [[ObservableListView: Provide change notifications for sorting and filtering]]
 * [[Object.ToString and IFormattable]]
 
 #### Asynchronous Programming
