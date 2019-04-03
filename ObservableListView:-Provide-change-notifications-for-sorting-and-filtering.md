@@ -4,7 +4,8 @@
 
 In UI design a list of elements is often combined with sorting and filtering. When the data collection does not change as long the UI is shown then this can be accomplished with simple LINQ expressions.
 ``` C#
-// The resulting collection is not observable anymore. By using LINQ the change notifications get lost.
+// The resulting collection is not observable anymore. 
+// By using LINQ the change notifications get lost.
 var newCollection = observableCollection.Where(x => x.Name == filter).OrderBy(x => x.Name);
 ```
 But more often the underlying data collection can be modified (e.g. Delete item button) while some sorting or filter is active. The `ObservableCollection<T>` does not support sorting and filtering out of the box. A solution is using the [`CollectionView`](https://docs.microsoft.com/en-us/dotnet/api/system.windows.data.collectionview). It is a layer on top of the data collection which provides sorting and filtering capabilities without manipulating the original collection. The drawback of the CollectionView is that it can only be used by WPF applications. And the usage is cumbersome.
