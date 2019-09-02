@@ -1,12 +1,16 @@
-### Architecture
+### Waf Knowledge Base
+#### Technology Evaluation
+* [[UWP vs. WPF]]
+* [[WPF vs. Windows Forms]]
+* [[Apache Cordova: Windows support]]
+
+#### Architecture
 * [[Layered Architecture]]
 * [[Modular Architecture]]
 * [[Model-View-ViewModel Pattern]]
 * [[DataModel-View-ViewModel Pattern]]
 * [Introduction of the IoC container concept](http://www.berchtel.com/archive/diplomathesis/html/04-fundamentals.html#Chapter4.2)
 
-
-### Waf Knowledge Base
 #### Foundation
 * [[How should a class expose a collection?]]
 * [[Implementing and usage of INotifyPropertyChanged]]
@@ -26,11 +30,7 @@
 * [[Localize a WPF Application]]
 * [[Should exception messages be localized?]]
 
-#### UWP (Universal Windows Platform)
-* [[UWP vs. WPF]]
-
 #### WPF (Windows Presentation Foundation)
-* [[WPF vs. Windows Forms]]
 * [[WPF XAML resources for modular applications]]
 * [[WPF Design Time Support (Part 1)]]
 * [[WPF Design Time Support (Part 2)]]
