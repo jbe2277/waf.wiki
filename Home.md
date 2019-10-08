@@ -2,6 +2,7 @@
 #### Technology Evaluation
 * [[UWP vs. WPF]]
 * [[WPF vs. Windows Forms]]
+* [[Xamarin Forms vs. React Native]]
 * [[Apache Cordova: Windows support]]
 
 #### Architecture
