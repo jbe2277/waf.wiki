@@ -34,7 +34,16 @@ Backed by | Microsoft | Facebook
 Supported targets | iOS, Android, Windows (UWP) | iOS, Android
 Additional targets* | | Windows (UWP) by Microsoft
 Languages | C#, XAML | JavaScript, JSX
-Runtime | iOS: Native code (AOT compiler)<br/>Android: .NET JIT (Optional: AOT)<br/>UWP: Native code (AOT compiler) | iOS: JavaScriptCore (no JIT possible)<br/>Android: JavaScriptCore (Optional: AOT)<br/>UWP: Chakra (JS Engine of Edge Browser)
+Runtime* | iOS: Native code (AOT)<br/>Android: .NET JIT<br/>UWP: Native code (AOT) | iOS: JavaScriptCore (no JIT possible)<br/>Android: JavaScriptCore<br/>UWP: Chakra JS Engine
 
 **Notes:**
 * Additional targets: Both cross-platform toolkits provide more supported target platforms mostly driven by community projects. This evaluation concentrates on iOS, Android and Windows as target.
+* Runtime: The listed runtimes are the default ones. Both toolkits provide other options as well. Keep care that some of them are not seen as mature yet.
+  * Xamarin Android: AOT compiler
+  * React Native Android: Hermes - optimized JavaScript engine with optional AOT.
+
+#### Acronyms
+* AOT - Ahead Of Time (compiler)
+* JIT - Just In Time (compiler)
+* UI - User Interface
+* UWP - Universal Windows Platform (App)
