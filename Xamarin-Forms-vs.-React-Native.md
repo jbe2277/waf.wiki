@@ -1,0 +1,40 @@
+This article compares the cross-platform toolkits Xamarin Forms and React Native. Both toolkits focus on developing Apps for mobile devices. The advantage by using such a toolkit is that a big part of the App code can be shared between different target platforms (e.g. iOS, Android). This reduces the effort for developing, testing and maintaining Apps which support multiple platforms.
+
+#### Considered target platforms
+* iOS: Phones and Tablets
+* Android: Phones and Tablets
+* Windows: Tablets, Convertibles, Notebooks and PCs
+
+#### Xamarin Overview
+* Xamarin (Native)
+  * Introduced in: iOS 2009; Android 2011
+  * Provides compiler and libraries which allows to use .NET / C# for developing iOS and Android Apps.
+  * Managed wrappers allow accessing the operating system API via .NET.
+  * The UI code uses the native UI stack of each platform.
+  * As a result the UI code and platform specific code has to be developed for each platform separately. The advantage is that the whole platform capabilities can be used - no limitation to a least common feature set provided by all supported platforms.
+* Xamarin Forms
+  * Cross-platform UI toolkit: Run same UI code on multiple platforms.
+  * Works on top of Xamarin (Native)
+> Xamarin Forms and Xamarin (Native) can be mixed. This way it is possible to use Xamarin Forms for common developing tasks (better code sharing) and to use Xamarin (Native) when platform specific UI controls or features are required.
+
+#### React Native Overview
+* Develop mobile Apps with JavaScript code and the the React paradigm.
+* It renders the UI with native controls instead of generating HTML content and showing it in a Web View.
+* Provides components for
+  * Platform agnostic user interface controls
+  * Platform specific: Commonly used iOS and Android APIs
+> The word Native stands for rendering with native UI controls. React Native does not compile to native code. 
+
+#### Comparison: Overview
+Topic | Xamarin Forms | React Native
+--- | --- | ---
+Introduced in | 2014 | 2015
+Open Source | Yes (MIT License) | Yes (MIT License)
+Backed by | Microsoft | Facebook
+Supported targets | iOS, Android, Windows (UWP) | iOS, Android
+Additional targets* | | Windows (UWP) by Microsoft
+Languages | C#, XAML | JavaScript, JSX
+Runtime | iOS: Native code (AOT compiler)<br/>Android: .NET JIT (Optional: AOT)<br/>UWP: Native code (AOT compiler) | iOS: JavaScriptCore (no JIT possible)<br/>Android: JavaScriptCore (Optional: AOT)<br/>UWP: Chakra (JS Engine of Edge Browser)
+
+**Notes:**
+* Additional targets: Both cross-platform toolkits provide more supported target platforms mostly driven by community projects. This evaluation concentrates on iOS, Android and Windows as target.
