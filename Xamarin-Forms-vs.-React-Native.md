@@ -57,6 +57,15 @@ Debugging | Ingegrated debugger in<br/> Visual Studio for all platforms | UI: Re
 * IDE: With Xamarin Forms the developer can do all of his work in Visual Studio on Windows. For iOS development a running Mac with installed `Visual Studio for MAC` must be connected with Visual Studio on Windows.
 * Developer OS: With React Native a developer who has to maintain all 3 operating systems has to work on a Mac and on Windows.
 
+### React Native: Re-architecture in progress
+In 2018 Facebook [announced](https://facebook.github.io/react-native/blog/2018/06/14/state-of-react-native-2018):
+> We're working on a large-scale rearchitecture of React Native to make the framework more flexible and integrate better with native infrastructure in hybrid JavaScript/native apps.<br/>
+> ... existing React Native apps will continue to work with few or no changes.
+
+Until now no release date is announced for the massive refactoring of React Native. Unfortunately, there is no good information about keeping or breaking compatibility with existing apps. It will definitely affect all written Native Modules and Native UI Components.
+
+More information can be found at this GitHub discussion: [React Native Fabric (UI-Layer Re-architecture)](https://github.com/react-native-community/discussions-and-proposals/issues/4)
+
 ### Acronyms
 * AOT - Ahead Of Time (compiler)
 * IDE - Integrated Development Environment
