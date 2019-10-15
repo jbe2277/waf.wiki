@@ -8,10 +8,10 @@ This article compares the cross-platform toolkits Xamarin Forms and React Native
 ### Xamarin: Overview
 * Xamarin (Native)
   * Introduced in: iOS 2009; Android 2011
-  * Provides compiler and libraries which allows to use .NET / C# for developing iOS and Android Apps.
+  * Provides compilers and libraries which allows to use .NET / C# for developing iOS and Android Apps.
   * Managed wrappers allow accessing the operating system API via .NET.
   * The UI code uses the native UI stack of each platform.
-  * As a result the UI code and platform specific code has to be developed for each platform separately. The advantage is that the whole platform capabilities can be used - no limitation to a least common feature set provided by all supported platforms.
+  * As a result, the UI code and platform specific code has to be developed for each platform separately. The advantage is that the whole platform capabilities can be used - no limitation to a least common feature set provided by all supported platforms.
 * Xamarin Forms
   * Cross-platform UI toolkit: Run same UI code on multiple platforms.
   * Works on top of Xamarin (Native)
@@ -38,12 +38,12 @@ Runtime* | iOS: Native code (AOT)<br/>Android: .NET JIT<br/>UWP: Native code (AO
 
 **Notes**
 * Additional targets: Both cross-platform toolkits provide more supported target platforms mostly driven by community projects. This evaluation concentrates on iOS, Android and Windows as target.
-* Runtime: The listed runtimes are the default ones. Both toolkits provide other options as well. Keep care that some of them are not seen as mature yet.
+* Runtime: The listed runtimes are the default ones. Both toolkits provide other options as well. Keep care that some of them are not stable yet.
   * Xamarin Android: AOT compiler
   * React Native Android: Hermes - optimized JavaScript engine with optional AOT.
 
 ### Comparison: Access platform specific features
-Cross-platform toolkits supports the most common scenarios for mobile Apps. Further features can be accessed by using 3rd party libraries (e.g. Utilize the camera to take pictures and videos). There are scenarios which are not covered by ready-to-use libraries. Then it is necessary to write own platform specific code. How this looks like is shown with the following comparison table: 
+Cross-platform toolkits support the most common scenarios for mobile Apps. Further features can be accessed by using 3rd party libraries (e.g. Utilize the camera to take pictures and videos). There are scenarios which are not covered by ready-to-use libraries. Then it is necessary to write own platform specific code. How this looks like is shown with the following comparison table: 
 
 Topic | Xamarin Forms | React Native
 --- | --- | ---
@@ -51,7 +51,7 @@ Language | C# | Cross: JavaScript<br/>iOS: Objective-C or Swift<br/>Android: Jav
 IDE* | Visual Studio | Cross: Visual Studio Code<br/>iOS: Xcode (Mac)<br/>Android: Android Studio<br/>UWP: Visual Studio
 Developer OS* | Windows | MacOS<br/>Windows
 Toolchain | Integrated toolchain in Visual Studio | Multiple tools needed
-Debugging | Ingegrated debugger in<br/> Visual Studio for all platforms | UI: React Developer tools<br/>iOS: Safari Developer tools<br/>iOS: Xcode (Mac)<br/>Android: Chrome Developer tools<br/>Android: Android Studio<br/>UWP: Visual Studio
+Debugging | Integrated debugger in<br/> Visual Studio for all platforms | UI: React Developer tools<br/>iOS: Safari Developer tools<br/>iOS: Xcode (Mac)<br/>Android: Chrome Developer tools<br/>Android: Android Studio<br/>UWP: Visual Studio
 
 **Notes**
 * IDE: With Xamarin Forms the developer can do all of his work in Visual Studio on Windows. For iOS development a running Mac with installed `Visual Studio for MAC` must be connected with Visual Studio on Windows.
