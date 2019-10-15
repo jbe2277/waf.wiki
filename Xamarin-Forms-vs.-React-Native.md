@@ -18,7 +18,7 @@ This article compares the cross-platform toolkits Xamarin Forms and React Native
 > Xamarin Forms and Xamarin (Native) can be mixed. This way it is possible to use Xamarin Forms for common developing tasks (better code sharing) and to use Xamarin (Native) when platform specific UI controls or features are required.
 
 ### React Native: Overview
-* Develop mobile Apps with JavaScript code and the the React paradigm.
+* Develop mobile Apps with JavaScript code and the React paradigm.
 * It renders the UI with native controls instead of generating HTML content and showing it in a Web View.
 * Provides components for
   * Platform agnostic user interface controls
@@ -54,7 +54,7 @@ Toolchain | Integrated toolchain in Visual Studio | Multiple tools needed
 Debugging | Integrated debugger in<br/> Visual Studio for all platforms | UI: React Developer tools<br/>iOS: Safari Developer tools<br/>iOS: Xcode (Mac)<br/>Android: Chrome Developer tools<br/>Android: Android Studio<br/>UWP: Visual Studio
 
 **Notes**
-* IDE: With Xamarin Forms the developer can do all of his work in Visual Studio on Windows. For iOS development a running Mac with installed `Visual Studio for MAC` must be connected with Visual Studio on Windows.
+* IDE: With Xamarin Forms the developer can do all work in Visual Studio on Windows. For iOS development a running Mac with installed `Visual Studio for MAC` must be connected with Visual Studio on Windows.
 * Developer OS: With React Native a developer who has to maintain all 3 operating systems has to work on a Mac and on Windows.
 
 ### React Native: Re-architecture in progress
