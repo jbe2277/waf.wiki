@@ -9,7 +9,12 @@ Windows Runtime was created for Windows Store Apps. Since Windows 10 these appli
 * XAML UI APIs do not work. The UWP XAML framework is a complete new UI technology stack and cannot be mixed with older UI technologies out of the box. Microsoft announced the [XAML islands](https://docs.microsoft.com/en-us/windows/uwp/xaml-platform/xaml-host-controls) which should allow to use some of the UWP controls in a desktop application.
 * Some APIs depend on an app’s package identity. This identity is managed by the Microsoft Store. Microsoft provides the [Desktop Bridge](https://docs.microsoft.com/en-us/windows/uwp/porting/desktop-to-uwp-root) which allows to deploy a desktop application via the Microsoft Store. Additionally, the application gets a package identity which enables the usage of APIs that depends on this identity.
 
-#### How to use the Windows Runtime API in a WPF or Windows Forms application?
+#### New approach: How to use the Windows Runtime API in a WPF or Windows Forms application?
+Microsoft published the [Windows 10 WinRT API Pack](https://www.nuget.org/packages/Microsoft.Windows.SDK.Contracts) on NuGet. It simplifies the usage of the latest Windows Runtime APIs in a .NET Framework or .NET Core application.
+
+The Blog post [Windows 10 WinRT API Packs released](https://blogs.windows.com/windowsdeveloper/2019/09/30/windows-10-winrt-api-packs-released) describes how to get started.
+
+#### Old approach: How to use the Windows Runtime API in a WPF or Windows Forms application?
 1. Unload and edit the Visual Studio project (.csproj) file.
 2. Add the following two references:
 
@@ -34,4 +39,5 @@ Console.WriteLine(folder.DisplayName);
 
 #### Further readings
 1. [[UWP vs. WPF]]
-2. Windows Blogs: [Calling Windows 10 APIs From a Desktop Application](https://blogs.windows.com/buildingapps/2017/01/25/calling-windows-10-apis-desktop-application)
+2. Windows Blog: [Windows 10 WinRT API Packs released](https://blogs.windows.com/windowsdeveloper/2019/09/30/windows-10-winrt-api-packs-released)
+2. Windows Blog: [Calling Windows 10 APIs From a Desktop Application](https://blogs.windows.com/buildingapps/2017/01/25/calling-windows-10-apis-desktop-application)
