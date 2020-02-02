@@ -6,7 +6,6 @@ The [MSDN Dispose Pattern](https://msdn.microsoft.com/en-us/library/b1yfkh5e.asp
 * **Do Not** throw exceptions in the dispose implementation. The `using` C# keyword hides the `Dispose` call and therefore an exception is not expected here. Furthermore, `Dispose` might be called from infrastructure code like IoC Containers which do not know how to handle exceptions which are thrown during disposing objects.
 * **Consider** that the `Dispose` method might be called more than once.
 * **Consider** to let the base class be responsible that the protected virtual dispose method is called just once.
-* **Avoid** to provide a `Close` method as alternative for `Dispose`. The .NET Framework uses this approach but it creates more confusion than simplifying the class usage.
 * **Keep care** when the method gets called by the finalizer (disposing is false). In this case do not access other objects. These objects might already be finalized because the garbage collector disposes them in an unpredictable order.
 
 
