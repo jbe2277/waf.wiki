@@ -16,13 +16,7 @@
 ### TraceSource
 This chapter contains some guidelines how the TraceSource might be used for logging.
 
-- Create a public static `Log` class per assembly
-  - It must be `public` so that an application can configure the TraceSource. The configuration includes defining Listeners (e.g. File, Console) and the minimum log level (Switch).
-  - .NET Framework apps can use `App.config` files to configure TraceSources. .NET Core does not support this approach anymore.
-- Provide a `Default` TraceSource instance
-  - Optional: Add more static instances if more selective log configuration is needed.
-
-#### Extract from [Log.cs](https://github.com/jbe2277/LoggingSample/blob/master/LoggingSample/SampleLibrary/Logging/Log.cs):
+#### [Log.cs](https://github.com/jbe2277/LoggingSample/blob/master/LoggingSample/SampleLibrary/Logging/Log.cs):
 ``` C#
 using System.Diagnostics;
 
@@ -34,3 +28,37 @@ namespace SampleLibrary.Logging
     }
 }
 ```
+
+- Create a public static `Log` class per assembly.
+  - It must be `public` so that an application can configure the TraceSource. The configuration includes defining Listeners (e.g. File, Console) and the minimum log level (Switch).
+  - .NET Framework apps can use `App.config` files to configure TraceSources. .NET Core does not support this approach anymore.
+- Provide a `Default` TraceSource instance.
+  - Optional: Add more static instances if more selective log configuration is needed.
+- Use a separate namespace `xx.Logging` for the Log class because multiple `Log` classes might exist.
+  - Note: The application need to use this namespace just once for configuration.
+
+#### Extract of [TraceSourceExtensions.cs](https://github.com/jbe2277/LoggingSample/blob/master/LoggingSample/SampleLibrary/Logging/TraceSourceExtensions.cs)
+
+``` C#
+internal static class TraceSourceExtensions
+{
+    public static bool IsInfoEnabled(this TraceSource traceSource)
+    {
+        return traceSource.Switch.ShouldTrace(TraceEventType.Information);
+    }
+
+    public static void Info(this TraceSource traceSource, [Localizable(false)] string message)
+    {
+        if (IsInfoEnabled(traceSource)) traceSource.TraceEvent(TraceEventType.Information, 0, message);
+    }
+
+    public static void Info(this TraceSource traceSource, [Localizable(false)] string format, params object[] arguments)
+    {
+        if (IsInfoEnabled(traceSource)) traceSource.TraceEvent(TraceEventType.Information, 0, format, arguments);
+    }
+...
+```
+
+- Consider including the `TraceSourceExtensions` class. It provides a more compact API for logging.
+  - Copy the source file to your project (keep it as an `internal` class).
+  - If your library references `System.Waf.Core` then you could use the implementation from this library.
