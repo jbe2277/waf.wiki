@@ -16,4 +16,21 @@
 ### TraceSource
 This chapter contains some guidelines how the TraceSource might be used for logging.
 
-https://github.com/jbe2277/LoggingSample/blob/946cd76a9ca1608e52d4379e019fed4add2fde16/LoggingSample/SampleLibrary/Logging/Log.cs
+- Create a public static `Log` class per assembly
+  - It must be `public` so that an application can configure the TraceSource. The configuration includes defining Listeners (e.g. File, Console) and the minimum log level (Switch).
+  - .NET Framework apps can use `App.config` files to configure TraceSources. .NET Core does not support this approach anymore.
+- Provide a `Default` TraceSource instance
+  - Optional: Add more static instances if more selective log configuration is needed.
+
+#### Extract from [Log.cs](https://github.com/jbe2277/LoggingSample/blob/master/LoggingSample/SampleLibrary/Logging/Log.cs):
+``` C#
+using System.Diagnostics;
+
+namespace SampleLibrary.Logging
+{
+    public static class Log
+    {
+        public static TraceSource Default { get; } = new TraceSource("SampleLibrary");
+    }
+}
+```
