@@ -16,3 +16,4 @@
 ### TraceSource
 This chapter contains some guidelines how the TraceSource might be used for logging.
 
+https://github.com/jbe2277/LoggingSample/blob/946cd76a9ca1608e52d4379e019fed4add2fde16/LoggingSample/SampleLibrary/Logging/Log.cs
