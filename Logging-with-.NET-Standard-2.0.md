@@ -16,7 +16,7 @@
 ### TraceSource
 This chapter contains some guidelines how the TraceSource might be used for logging.
 
-#### [Log.cs](https://github.com/jbe2277/LoggingSample/blob/master/LoggingSample/SampleLibrary/Logging/Log.cs):
+#### [Log.cs](https://github.com/jbe2277/LoggingSample/blob/master/LoggingSample/SampleLibrary/Logging/Log.cs)
 ``` C#
 using System.Diagnostics;
 
@@ -28,7 +28,6 @@ namespace SampleLibrary.Logging
     }
 }
 ```
-
 - Create a public static `Log` class per assembly.
   - It must be `public` so that an application can configure the TraceSource. The configuration includes defining Listeners (e.g. File, Console) and the minimum log level (Switch).
   - .NET Framework apps can use `App.config` files to configure TraceSources. .NET Core does not support this approach anymore.
@@ -58,7 +57,38 @@ internal static class TraceSourceExtensions
     }
 ...
 ```
-
 - Consider including the `TraceSourceExtensions` class. It provides a more compact API for logging.
   - Copy the source file to your project (keep it as an `internal` class).
   - If your library references `System.Waf.Core` then you could use the implementation from this library.
+
+#### Integration with 3rd party logger
+- Most 3rd party logging frameworks provide TraceSource Listeners for integration.
+- Sample for NLog: https://github.com/jbe2277/LoggingSample
+  - NLogConfigSample: Use NLog via `NLog.config` file and listens to TraceSource logging.
+  - NLogCodeSample: Use NLog via code configuration and listens to TraceSource logging.
+  - Integration is done with the [NLogHelper class](https://github.com/jbe2277/LoggingSample/blob/master/LoggingSample/NLogCodeSample/NLogHelper.cs).
+
+``` C#
+internal static class NLogHelper
+{
+    public static SourceLevels ToSourceLevels(this LogLevel level)
+    {
+        if (level == LogLevel.Trace) return SourceLevels.Verbose;
+        if (level == LogLevel.Debug) return SourceLevels.Verbose;
+        if (level == LogLevel.Info) return SourceLevels.Information;
+        if (level == LogLevel.Warn) return SourceLevels.Warning;
+        if (level == LogLevel.Error) return SourceLevels.Error;
+        if (level == LogLevel.Fatal) return SourceLevels.Critical;
+        return SourceLevels.Off;
+    }
+
+    public static void ConfigureTraceSource(TraceSource traceSource)
+    {
+        traceSource.Listeners.Clear();
+        traceSource.Listeners.Add(new NLogTraceListener());
+        // Levels.First -> minLevel (ordered list)
+        traceSource.Switch.Level = LogManager.Configuration.LoggingRules
+            .First(x => x.LoggerNamePattern == traceSource.Name).Levels[0].ToSourceLevels();
+    }
+}
+```
