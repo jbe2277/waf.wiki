@@ -6,7 +6,7 @@
 - A common cause for .NET memory leaks is by using Events (or Delegates). By subscribing to an event, the event holds a reference to the subscriber. When the publisher lives longer (e.g. singleton) as the subscribers then it keeps all subscribers referenced and thus in memory.
 
 ### How to avoid memory leaks caused by Events?
-- Unsubscribe unneeded publishers from events.
+- Unsubscribe unneeded subscribers from events.
 - Sometimes the application code does not know when to unsubscribe. This case is most seen in code that use an UI Framework (e.g. WPF).
   - Use a weak event
 
@@ -18,12 +18,12 @@
 - Fast because it does not use reflection or open delegates.
 - Use the listener-side weak event approach. This variant is less intrusive as the alternative source-side weak event approach.
   - Publisher (source) does not need any adaption to support this weak event implementation.
-- A subscription creates a small proxy object IWeakEventProxy which is kept by the publisher. It removes itself from the publisher, when:
+- A subscription creates a small proxy object `IWeakEventProxy` which is kept by the publisher. It removes itself from the publisher, when:
   - The subscriber is collected by the garbage collector and the publisher raises the event one more time.
   - Remove method on the proxy is called.
 - Limitations
   - A small proxy object could stay in memory when the publisher does not raise the event after GC collects the subscriber.
-  - Only following event types are supported:
+  - Only these event types are supported:
     - `EventHandler`
     - `EventHandler<TEventArgs>`
     - `INotifyPropertyChanged.PropertyChanged`
