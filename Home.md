@@ -19,6 +19,7 @@
 * [[Cache Pattern]]
 * [[Implement IDisposable]]
 * [[ObservableListView: Provide change notifications for sorting and filtering]]
+* [[Weak Event]]
 * [[Object.ToString and IFormattable]]
 * [[Logging with .NET Standard 2.0]]
 
