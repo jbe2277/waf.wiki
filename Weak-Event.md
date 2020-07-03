@@ -16,6 +16,8 @@
   - Works with AOT compiler as well (e.g. Xamarin.iOS)
 - Simple API for most used event types
 - Fast because it does not use reflection or open delegates.
+- Use the listener-side weak event approach. This variant is less intrusive as the alternative source-side weak event approach.
+  - Publisher (source) does not need any adaption to support this weak event implementation.
 - A subscription creates a small proxy object IWeakEventProxy which is kept by the publisher. It removes itself from the publisher, when:
   - The subscriber is collected by the garbage collector and the publisher raises the event one more time.
   - Remove method on the proxy is called.
