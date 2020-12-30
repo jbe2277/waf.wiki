@@ -24,12 +24,13 @@
 - Limitations
   - A small proxy object could stay in memory when the publisher does not raise the event after GC collects the subscriber.
   - Only these event types are supported:
-    - `EventHandler`
-    - `EventHandler<TEventArgs>`
+    - `EventHandler` (Instance and Static)
+    - `EventHandler<TEventArgs>` (Instance and Static)
     - `INotifyPropertyChanged.PropertyChanged`
     - `INotifyCollectionChanged.CollectionChanged`
     - `ICommand.CanExecuteChanged`
     - `INotifyDataErrorInfo.ErrorsChanged`
+  - At the moment other event types are not supported. However, the implementation for another event type is not that difficult - see [WeakEvent.cs](https://github.com/jbe2277/waf/blob/master/src/System.Waf/System.Waf/System.Waf.Core/Foundation/WeakEvent.cs)
 
 ### Sample
 ``` C#
