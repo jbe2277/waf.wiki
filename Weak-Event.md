@@ -70,3 +70,29 @@ public class Subscriber
     public void Handler(object? sender, EventArgs e) { }
 }
 ```
+
+#### IWeakEventProxy
+``` C#
+public class Publisher : INotifyPropertyChanged
+{
+    public event PropertyChangedEventHandler? PropertyChanged;
+}
+
+public class Subscriber
+{
+    private IWeakEventProxy? weakEventProxy;
+    
+    public void AddHandler(Publisher publisher)
+    {
+        weakEventProxy = WeakEvent.PropertyChanged.Add(publisher, Handler)        
+    }
+
+    public void RemoveHandler()
+    {
+        weakEventProxy?.Remove();
+        weakEventProxy = null;
+    }
+
+    public void Handler(object? sender, PropertyChangedEventArgs e) { }
+}
+```
