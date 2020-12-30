@@ -32,19 +32,38 @@
     - `INotifyDataErrorInfo.ErrorsChanged`
   - At the moment other event types are not supported. However, the implementation for another event type is not that difficult - see [WeakEvent.cs](https://github.com/jbe2277/waf/blob/master/src/System.Waf/System.Waf/System.Waf.Core/Foundation/WeakEvent.cs)
 
-### Sample
+### Samples
+#### INotifyPropertyChanged.PropertyChanged
 ``` C#
-public class Publisher
+public class Publisher : INotifyPropertyChanged
 {
-    public event EventHandler? MyEvent;
-
-    public void RaiseMyEvent() => MyEvent?.Invoke(this, EventArgs.Empty);
+    public event PropertyChangedEventHandler? PropertyChanged;
 }
 
 public class Subscriber
 {
     public void Init(Publisher publisher)
     {
+        // Instead of publisher.PropertyChanged += Handler; use the following statement:
+        WeakEvent.PropertyChanged.Add(publisher, Handler)        
+    }
+
+    public void Handler(object? sender, PropertyChangedEventArgs e) { }
+}
+```
+
+#### EventHandler
+``` C#
+public class Publisher
+{
+    public event EventHandler? MyEvent;
+}
+
+public class Subscriber
+{
+    public void Init(Publisher publisher)
+    {
+        // Instead of publisher.MyEvent += Handler; use the following statement:
         WeakEvent.EventHandler.Add(publisher, Handler, (s, h) => s.MyEvent += h, (s, h) => s.MyEvent -= h);
     }
 
