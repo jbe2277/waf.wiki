@@ -2,11 +2,18 @@ The primary use of the `IDisposable` interface is to release unmanaged resources
  
 The [Dispose Pattern](https://docs.microsoft.com/en-us/dotnet/standard/garbage-collection/implementing-dispose) provides a good introduction on how to implement the interface and how to use it. This article provides some extended guidelines and some minor adaptions of the MSDN description.
 
-* **Avoid** to implement the finalizer (_C# destructor_) because of performance reasons. The finalizer is only needed if the class is directly responsible for releasing unmanaged resources. Prefer the `SafeHandle` class for handling unmanaged resources.
-* **Do Not** throw exceptions in the dispose implementation. The `using` C# keyword hides the `Dispose` call and therefore an exception is not expected here. Furthermore, `Dispose` might be called from infrastructure code like IoC Containers which do not know how to handle exceptions which are thrown during disposing objects.
-* **Consider** that the `Dispose` method might be called more than once. Ignore subsequent `Dispose` calls instead of throwing the `ObjectDisposedException`.
-* **Consider** to let the base class be responsible that the protected virtual dispose method is called just once.
-* **Keep care** when the method gets called by the finalizer (disposing is false). In this case do not access other objects. These objects might already be finalized because the garbage collector disposes them in an unpredictable order.
+* **Avoid** to implement the finalizer (_C# destructor_) because of performance reasons. 
+  * The finalizer is only needed if the class is directly responsible for releasing unmanaged resources. 
+  * Prefer the `SafeHandle` class for handling unmanaged resources.
+* **Do Not** throw exceptions in the dispose implementation. 
+  * A finalizer (_C# destructor_) might call `Dispose`. The finalizer is called by the Garbage Collector. An exception must not be thrown here.
+  * The `using` C# keyword hides the `Dispose` call and therefore an exception is not expected here. 
+  * Furthermore, `Dispose` might be called from infrastructure code like IoC Containers which do not know how to handle exceptions which are thrown during disposing objects.
+* **Consider** that the `Dispose` method might be called more than once. 
+  * Ignore subsequent `Dispose` calls instead of throwing the `ObjectDisposedException`.
+* **Consider** thread-safety because finalizers are called by a separate Thread.
+* **Keep care** when the method gets called by the finalizer (disposing is false). 
+  * In this case do not access other objects. These objects might already be finalized because the garbage collector disposes them in an unpredictable order.
 
 
 ```C#
