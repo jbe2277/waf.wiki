@@ -24,8 +24,8 @@ public class SampleClass : IDisposable
 
     public void Dispose()
     {
-        Dispose(true);
         GC.SuppressFinalize(this);
+        Dispose(true);
     }
 
     protected bool IsDisposed => isDisposed != 0;
