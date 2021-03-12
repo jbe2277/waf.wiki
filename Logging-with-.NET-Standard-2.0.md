@@ -86,9 +86,11 @@ internal static class NLogHelper
     {
         traceSource.Listeners.Clear();
         traceSource.Listeners.Add(new NLogTraceListener());
+        var rule = LogManager.Configuration.LoggingRules
+            .FirstOrDefault(x => x.LoggerNamePattern == traceSource.Name) 
+                ?? throw new NotSupportedException(traceSource.Name);
         // Levels.First -> minLevel (ordered list)
-        traceSource.Switch.Level = LogManager.Configuration.LoggingRules
-            .First(x => x.LoggerNamePattern == traceSource.Name).Levels[0].ToSourceLevels();
+        traceSource.Switch.Level = rule.Levels.Any() ? rule.Levels[0].ToSourceLevels() : SourceLevels.Off;
     }
 }
 ```
