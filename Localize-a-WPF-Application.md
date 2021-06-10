@@ -34,8 +34,6 @@ Header="{x:Static p:Resources.NewMenu}"
 
 The second part of this article describes how a WPF application can be configured to respect the Windows Format settings. 
 
-> Note: Other technologies (e.g. ASP .NET, Windows Forms, Console Applications) use the Windows Format settings (CurrentCulture) by default. Only WPF needs to be configured first. 
-
 WPF uses always the culture setting “en-US” for formatting and parsing of values when Binding is used. It is possible to override this setting with the following statement:
 
 ```C#
@@ -46,8 +44,13 @@ FrameworkElement.LanguageProperty.OverrideMetadata(typeof(FrameworkElement),
 
 However, we can pass only the IETF Language Tag. This way all custom settings the user might have configured in the Windows Format settings are lost because only the language tag is passed. 
 
-I stumbled over a lot PCs where the user has modified the default Windows Format settings. But just with setting of the IETF language it is not possible to give the user the expected user experience. If you have the same issue then you might have a look at this [Microsoft Connect bug](http://connect.microsoft.com/VisualStudio/feedback/details/442569/wpf-binding-uses-the-wrong-currentculture-by-default) entry. 
+If supporting the custom culture settings is required the following workaround can be used:
 
+```xaml
+xmlns:glb="clr-namespace:System.Globalization;assembly=mscorlib"
+
+<TextBox Text="{Binding Birthday, StringFormat=d, ConverterCulture={x:Static glb:CultureInfo.CurrentCulture}}"/>
+```
 
 #### Further readings
-* [MSDN: WPF Globalization and Localization Overview](http://msdn.microsoft.com/en-us/library/ms788718.aspx)
+* [WPF Globalization and Localization Overview](https://docs.microsoft.com/dotnet/desktop/wpf/advanced/wpf-globalization-and-localization-overview)
