@@ -20,7 +20,7 @@ The [Dispose Pattern](https://docs.microsoft.com/en-us/dotnet/standard/garbage-c
 public class SampleClass : IDisposable
 {
     // Consider thread-safety because finalizers are called by a separate Thread.
-    private volatile int isDisposed;
+    private int isDisposed;
 
     public void Dispose()
     {
