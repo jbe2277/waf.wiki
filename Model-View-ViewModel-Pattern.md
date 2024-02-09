@@ -1,7 +1,7 @@
 Common abbreviations: M-V-VM or MVVM 
 
 ### 1. Introduction
-Separating user interface code from everything else is a key principle in well-engineered software. But it’s not always easy to follow and it leads to more abstraction in an application that is hard to understand. Quite a lot design patterns try to target this scenario: MVC, MVP, Supervising Controller, Passive View, PresentationModel, Model-View-ViewModel, etc. The reason for this variety of patterns is that this problem domain is too big to be solved by one generic solution. However, each UI Framework has its own unique characteristics and so they work better with some patterns than with others.
+Separating user interface code from everything else is a key principle in well-engineered software. But it’s not always easy to follow and it leads to more abstraction in an application that is hard to understand. Quite a lot of design patterns try to target this scenario: MVC, MVP, Supervising Controller, Passive View, PresentationModel, Model-View-ViewModel, etc. The reason for this variety of patterns is that this problem domain is too big to be solved by one generic solution. However, each UI Framework has its own unique characteristics and so they work better with some patterns than with others.
 
 The Win Application Framework (WAF) provides support for the Model-View-ViewModel Pattern. This pattern is also known as PresentationModel pattern.
 
@@ -23,16 +23,16 @@ The types participating in this pattern are:
 * **IView** declares the interface of the View. The ViewModel can communicate over this interface with the View. Related pattern: Separated Interface [PoEA]. 
 * **ViewModel** represents the state and behavior of the presentation. 
 * **Model** can be a business object from the domain layer or a service which provides the necessary data. 
-* **Controller** is responsible for the workflow of the application. Furthermore, it mediates between the ViewModels. So it promotes loose coupling by keeping the ViewModels from referring to each other explicitly. Related patterns: Application Controller [PoEA], Mediator [GoF]
+* **Controller** is responsible for the workflow of the application. Furthermore, it mediates between the ViewModels. So, it promotes loose coupling by keeping the ViewModels from referring to each other explicitly. Related patterns: Application Controller [PoEA], Mediator [GoF]
 
 **Remarks**
 
 1. The introduction of the interface IView is a variation of the Model-View-ViewModel pattern. It allows the ViewModel to call properties and methods on the View. 
-2. The Controller class is not part of the original M-V-VM pattern. This descriptions shows how a Controller works together with this pattern.
+2. The Controller class is not part of the original M-V-VM pattern. This description shows how a Controller works together with this pattern.
 
 ### 5. Collaborations
-* The View can call operations on the ViewModel directly. The ViewModel needs to communicate through the IView interface when it has to update the view. 
-* The View can collaborate with the Model but it should restrict this on simple data binding. It’s recommended to handle more complex operations by the ViewModel. 
+* The View can call operations on the ViewModel directly. The ViewModel needs to communicate through the IView interface when it wants to update the view. 
+* The View can collaborate with the Model, but it should restrict this on simple data binding. It’s recommended to handle more complex operations by the ViewModel. 
 * The upward communication from the Model to the View or to the ViewModel can be done through events. A common solution is to raise property changed events on the Model. This way the View can use data binding to synchronize the data between the Model and the View. Related pattern: Observer [GoF]. 
 * The Controller can call operations on the ViewModel directly, whereas the backward communication from the ViewModel to the Controller might be done through events. Related pattern: Observer [GoF].
 
