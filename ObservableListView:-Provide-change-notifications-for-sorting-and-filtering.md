@@ -23,10 +23,6 @@ The **Win Application Framework (WAF)** provides the `ObservableListViewCore<T>`
 - No dependency to any UI Framework. So, it can be used with **WPF**, **UWP**, **Xamarin Forms** and any other consumer.
 - Consider calling `Dispose` when the list view is not needed anymore so that the `CollectionChanged` event at the source collection gets unregistered.
 
-#### WPF implementation
-- There is a separate implementation for using in WPF only scenarios: `ObservableListView<T>` class
-- The difference is that this class uses [Weak Events](https://docs.microsoft.com/en-us/dotnet/framework/wpf/advanced/weak-event-patterns). This way it does not create a memory leak when `Dispose` is not called. This behavior is consistent to WPF Binding and other WPF classes.
-
 #### Sample
 ``` C#
 var listView = new ObservableListViewCore<Person>(personList, null, 
