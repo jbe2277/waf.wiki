@@ -4,6 +4,7 @@ This document describes a concrete architecture for .NET / Client Applications. 
 
 ### 2. Layered Architecture
 Layering is a very useful tool in structuring object-oriented software systems. It helps to organize the types and namespaces into a large-scale structure. The layered architecture defines a few rules to ensure that the structuring is done right. One of the rules says that “lower” layers are low-level and general services, and the “higher” layers are more application specific. This way you are able to divide the software artifacts with related responsibilities together into discrete layers. Another rule says that “higher” layers call types of “lower” layers, but mustn’t vice versa. This rule helps to reduce the coupling and dependencies between the types and so increase the reuse potential, testability, and clarity of the software system.
+
 The layering scheme shown in this article (Figure 1) is based on the one presented in Larman’s book Applying UML and Patterns [Larman04].
 
 ![Figure 1: Layers in a .NET based software system.](https://github.com/jbe2277/waf/blob/wiki/images/layered-architecture.png)  
@@ -77,6 +78,7 @@ The Presentation layer is difficult to test because the own code is tightly coup
 The Application layer is responsible for the application workflow. A common way to model a workflow is done with Controller classes. In this case you might have an ApplicationController which is initialized during the start-up sequence. When a program function is triggered the ApplicationController might delegate the process of this function to a use case controller.
 
 This layer has the same width as the Presentation layer in Figure 1. The width implies the range of applicability of the layer. Thus, the Application layer is not more reusable than the Presentation layer. This is because the layer is not completely independent of the Presentation.
+
 The motivation of this layer is to separate the presentation from the workflow concerns. The introduction of the Application layer improves the testability and maintainability of software systems.
 
 **Common Issues**
@@ -128,4 +130,3 @@ Foundation is the most depended-on layer because all layers can use types from t
 * **Fowler03**. Fowler, M. 2003. Patterns of Enterprise Application Architecture. Addison Wesley.
 * **GHJV95**. Gamma, E., Helm, R. Johnson, R., Vlissides, J. 1995. Design Patterns. Elements of Reusable Object-Oriented Software. Addison Wesley.
 * **Larman04**. Larman, C. 2004. Applying UML and Patterns: An Introduction to Object-Oriented Analysis and Design and Iterative Development, Third Edition. Addison Wesley.
-* **Microsoft09**. Application Architecture Guide 2.0. Designing Applications on the .NET Platform. Microsoft.
