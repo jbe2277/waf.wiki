@@ -7,7 +7,7 @@ Layering is a very useful tool in structuring object-oriented software systems. 
 
 The layering scheme shown in this article (Figure 1) is based on the one presented in Larman’s book Applying UML and Patterns [Larman04].
 
-![Figure 1: Layers in a .NET based software system.](https://github.com/jbe2277/waf/blob/wiki/images/layered-architecture.png)  
+![Figure 1: Layers in a .NET based software system.](https://github.com/jbe2277/waf/blob/wiki/images/layered-architecture.svg)  
 _Figure 1: Layers in a .NET based software system._
 
 
