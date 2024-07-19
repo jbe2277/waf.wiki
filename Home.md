@@ -1,10 +1,4 @@
 ### Waf Knowledge Base
-#### Technology Evaluation
-* [[UWP vs. WPF]]
-* [[WPF vs. Windows Forms]]
-* [[Xamarin Forms vs. React Native]]
-* [[Apache Cordova: Windows support]]
-
 #### Architecture
 * [[Layered Architecture]]
 * [[Modular Architecture]]
@@ -47,6 +41,12 @@
 * [[Using Windows Runtime in a .NET desktop application]]
 * [[Create an Any CPU Wrapper with PInvoke]]
 * [[Integrate a CPU dependent assembly into an Any CPU Application]]
+
+#### Technology Evaluation
+* [[UWP vs. WPF]]
+* [[WPF vs. Windows Forms]]
+* [[Xamarin Forms vs. React Native]]
+* [[Apache Cordova: Windows support]]
 
 #### Misc
 * [[Tree traversal]]
