@@ -36,9 +36,9 @@ A class is allowed to inherit from a class defined in a lower layer. The same is
 **6. Namespaces**
 
 The layer name can be a part of the namespace. A common naming scheme for namespaces is:
-> Schema: [Company].[Product].[Layer].[Subsystem]
+> Schema: `[Company].[Product].[Layer].[Subsystem]`
 
-> Example: Microsoft.Word.Presentation.Ribbon, Microsoft.Outlook.Domain.AddressBook
+> Example: `Microsoft.Word.Presentation.Ribbon`, `Microsoft.Outlook.Domain.AddressBook`
 
 **Tip 1:**
 
@@ -58,13 +58,13 @@ It may contain:
 * Converters (convert data from lower layers into UI related data)
 * Reporting
 * Operating system integration (e.g., file system, database)
-* Web service communication.
+* Web service communication
 
 **Common Issues**
 
 1. Implementing business logic in the Presentation layer instead of the Domain layer.
-2. Implementing the UI workflow in in the Presentation layer instead of the Application layer.
-    _Example:_ The click event handler of the Options button creates and shows the Options window.
+2. Implementing the UI workflow in in the Presentation layer instead of the Application layer.   
+   _Example:_ The click event handler of the Options button creates and shows the Options window.
 3. Implementing the validation logic in the Presentation layer instead of the Domain layer. The Presentation layer is only responsible for triggering the validation, but it is not the place for the validation logic itself. If the validation fails, the Presentation layer must show a user-friendly message.
 
 **Automated Testing**
@@ -108,7 +108,9 @@ Software systems usually require some kind of validation to ensure that the busi
 **Automated Testing**
 
 The domain layer is the heart of your application. In this layer you have the code that is important to your customer. 
-However, I believe that writing unit tests for your business logic is essential to ensure a high quality software system. Unfortunately, some persistence frameworks make unit testing isolated from the data source very difficult. This has a negative impact on the time and effort required to write all unit tests for your business logic. I would keep this in mind when choosing a persistence framework for your application.
+However, I believe that writing unit tests for your business logic is essential to ensure a high quality software system. 
+
+Unfortunately, some persistence frameworks make unit testing isolated from the data source very difficult. This has a negative impact on the time and effort required to write all unit tests for your business logic. I would keep this in mind when choosing a persistence framework for your application.
 
 
 ### 7. Foundation Layer
@@ -117,9 +119,9 @@ Foundation is the most depended layer because all layers can use types from it. 
 
 **Examples**
 
-* Collection classes (e.g., List<T>)
-* Logging (e.g., TraceSource)
-* Validation Frameworks (e.g. System.ComponentModel.DataAnnotations)
+* Collection classes (e.g., `List<T>`)
+* Logging (e.g., `TraceSource`)
+* Validation Frameworks (e.g. `System.ComponentModel.DataAnnotations`)
 
 **Common Issues**
 1. This layer must not depend on any UI frameworks or system interfaces.
